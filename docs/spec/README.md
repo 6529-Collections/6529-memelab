@@ -15,6 +15,7 @@ Run `python tools/reference.py` to check the mapping.
 | LAB-4 | Transferring or renouncing ownership leaves explicit admin grants in place. | `testOwnershipPreservesExplicitAdmins` |
 | LAB-5 | Base minting, metadata, royalty settings, transfer policy and extension management require the owner or an admin. | `testAdminWritesRejectUnprivilegedCaller` |
 | LAB-6 | An admin grant alone gives neither ownership powers nor the rights of a registered extension. | `testOwnerAndExtensionWritesRejectAdmin` |
+| LAB-7 | The [edition record](../editions.md) covers each allocated ID once. Its outstanding supply, URI and mint origin match the proxy at the same block. | `testEditionRecord` |
 
 ## Editions and accounting
 

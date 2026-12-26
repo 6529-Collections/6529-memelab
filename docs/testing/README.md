@@ -27,6 +27,7 @@ python tools/check_markdown_links.py
 | Property tests | [Log replay](../../test/Replay.t.sol) and the collection tests use 256 inputs per fuzz test. |
 | Stateful tests | [Two handlers](../../test/Invariant.t.sol) check the [accounting invariants](../audit/invariants.md) over 256 sequences of 128 calls each. An unexpected revert fails the run. |
 | ABI and coverage | [Coverage](../../tools/coverage.py) checks the combined collection ABI and the claim interface subset. It requires a successful trace for each of 53 collection selectors, including initialization. |
+| Mint history | [Edition checks](../../tools/test_editions.py) compare each table row with the CSV, add the yearly subtotals and verify the headline counts. |
 | Documentation | [Reference checks](../../tools/reference.py) regenerate address, role and event tables in memory and check the rule links in both directions. |
 
 Run `forge test --match-test testBurnRedeemLimitedFillAndRefund -vvvv` to
@@ -62,9 +63,15 @@ Keep credentials out of logs and version control.
 FOUNDRY_PROFILE=fork forge test --fork-url "$ETH_RPC_URL" --fork-block-number 26710761
 ```
 
-The [fork test](../../fork/Mainnet.t.sol) reads the deployed proxy, core,
-owner, extension set, transfer policy and all eleven code hashes. It makes no
-transactions. The default tests and [CI](../../.github/workflows/ci.yml)
+The [fork tests](../../fork/Mainnet.t.sol) read the deployed proxy, core,
+owner, extension set, transfer policy and all eleven code hashes. They check the
+ID counter and compare each [CSV entry](../editions.csv) with the supply, URI
+and mint origin at the pinned block. One Multicall3 read groups all 213
+lookups. The archive endpoint must accept a block hash for `eth_call`.
+Gross issuance and burns come from the
+[transfer history](../editions.md#sources-and-reconciliation).
+
+No test sends a transaction to Ethereum. The default tests and [CI](../../.github/workflows/ci.yml)
 run without an Ethereum endpoint. To run both checks on GitHub, open Actions,
 select [Extended verification](../../.github/workflows/extended.yml) and choose
 **Run workflow**. The deep and fork jobs run only on request.

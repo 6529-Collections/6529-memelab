@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.12"
-      - name: Check the verifier and link checker
+      - name: Check the edition record and verification tools
         run: python -m unittest discover -s tools -p "test_*.py"
       - name: Check local links and rule references
         run: |
