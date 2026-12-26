@@ -1,7 +1,17 @@
-# MemeLab contracts
+# MemeLab on Ethereum
 
 MemeLab is an ERC-1155 collection on Ethereum at
 [`0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb`](https://etherscan.io/address/0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb#code).
+
+Minting is inactive. From 31 December 2022 to 29 April 2025, the collection
+issued **29,061 units across 71 works**. At the December 2026 snapshot,
+7,306 units had been burned and 21,755 remained outstanding.
+
+[Browse the 71 works](docs/editions.md) or [download the mint record](docs/editions.csv).
+The collection began with [Spread the Memes](https://6529.io/meme-lab/1) by 6529er.
+Its last work was [The Outsiders Companion](https://6529.io/meme-lab/71) by Articulate.
+
+## Contract archive
 
 The [MemeLab constructor](mainnet/proxy/sources/contracts/MemeLab.sol) sets
 the name and symbol. The [Manifold core](mainnet/core/sources/contracts/ERC1155CreatorImplementation.sol)

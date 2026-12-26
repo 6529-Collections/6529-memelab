@@ -65,5 +65,6 @@ FOUNDRY_PROFILE=fork forge test --fork-url "$ETH_RPC_URL" --fork-block-number 26
 The [fork test](../../fork/Mainnet.t.sol) reads the deployed proxy, core,
 owner, extension set, transfer policy and all eleven code hashes. It makes no
 transactions. The default tests and [CI](../../.github/workflows/ci.yml)
-run without an Ethereum endpoint. The [scheduled workflow](../../.github/workflows/nightly.yml)
-runs the deep profile and fork check in separate jobs.
+run without an Ethereum endpoint. To run both checks on GitHub, open Actions,
+select [Extended verification](../../.github/workflows/extended.yml) and choose
+**Run workflow**. The deep and fork jobs run only on request.
