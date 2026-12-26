@@ -16,6 +16,18 @@ a pull request with the checks you ran and their limits.
   run `python tools/reference.py --write` and inspect the table diff.
 - **Writing.** Use [6529 Writer v0.10.2](https://github.com/6529-Collections/6529-writer/tree/v0.10.2)
   and the voice in [the configuration](.6529-writer.json).
-  Run `6529-writer check --diff origin/main` and check Markdown links.
+  Run `6529-writer check` from the repository root and check Markdown links.
+  Each pull request checks all Markdown files. Strict findings fail the check.
+  Review the other findings in context.
+
+## Artwork titles
+
+Preserve the spelling and punctuation in [the edition record](docs/editions.csv).
+If Writer flags a title, name the rule and explain the exception in a
+[`writing: allow` comment](https://github.com/6529-Collections/6529-writer/tree/v0.10.2#what-the-checker-enforces)
+in the affected row or paragraph. Keep unrelated prose outside that block.
+The [edition tests](tools/test_editions.py) compare the table with the CSV.
+
+## Reporting
 
 Report sensitive behavior directly to a maintainer under the [security policy](SECURITY.md).

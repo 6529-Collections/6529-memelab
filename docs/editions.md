@@ -121,8 +121,9 @@ subsequent burn.
 
 <!-- writing: allow banned: The Journey is the title of work 33. -->
 Four works had exactly one unit minted. They were *Fight for the Freedom to
-Transact*, *KRAKAMOTO*, *The 11th Hour* and *The Journey*. The largest issue
-was *Hopium*, with 9,001 units minted and 4,626 outstanding.
+Transact*, *KRAKAMOTO*, *The 11th Hour* and *The Journey*.
+
+*Hopium* had the largest edition, with 9,001 units minted and 4,626 outstanding.
 
 ## Sources and reconciliation
 
