@@ -9,7 +9,10 @@ auto_detect_solc = false
 evm_version = "prague"
 optimizer = true
 optimizer_runs = 200
-fs_permissions = [{ access = "read", path = "./mainnet" }]
+fs_permissions = [
+    { access = "read", path = "./mainnet" },
+    { access = "read", path = "./docs/editions.csv" },
+]
 
 [profile.default.fuzz]
 runs = 256

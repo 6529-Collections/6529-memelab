@@ -4,7 +4,7 @@ MemeLab is an ERC-1155 collection on Ethereum at
 [`0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb`](https://etherscan.io/address/0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb#code).
 
 Minting is inactive. From 31 December 2022 to 29 April 2025, the collection
-issued **29,061 units across 71 works**. At the December 2026 snapshot,
+issued **29,061 units across 71 works**. At the [25 December 2026 snapshot](https://etherscan.io/block/26710761),
 7,306 units had been burned and 21,755 remained outstanding.
 
 [Browse the 71 works](docs/editions.md) or [download the mint record](docs/editions.csv).
@@ -16,11 +16,12 @@ Its last work was [The Outsiders Companion](https://6529.io/meme-lab/71) by Arti
 The [MemeLab constructor](mainnet/proxy/sources/contracts/MemeLab.sol) sets
 the name and symbol. The [Manifold core](mainnet/core/sources/contracts/ERC1155CreatorImplementation.sol)
 handles editions, transfers and permissions through the proxy. At
-[block 26,710,761](https://etherscan.io/block/26710761) the collection had
+block 26,710,761 the collection had
 four paid claim extensions and three burn redemption extensions.
 
 | To do this | Start here |
 | --- | --- |
+| Check the 71 supplies, origins and metadata URIs | [Compare the CSV with Ethereum](docs/testing/README.md#ethereum-fork) |
 | Read an edition or rebuild balances | [Integration guide](docs/integrators.md) and [ABIs](abi) |
 | Follow a mint from payment to transfer log | [Architecture](docs/architecture.md) |
 | Look up a deployment, selector, role or event topic | [Ethereum reference](docs/reference.md) |
