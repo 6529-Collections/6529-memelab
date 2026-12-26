@@ -53,9 +53,16 @@ class EditionTests(unittest.TestCase):
                 f"[{row['first_mint']}](https://etherscan.io/tx/{row['first_transaction']}) | "
                 f"{counts} |"
             )
-        text = re.sub(r" <!-- writing: allow [^\n]*? -->", "", self.history)
-        self.assertEqual(re.findall(r"^\| \d+ \| .*", text, re.M), expected)
-        self.assertEqual(re.findall(r"^\| \[\d{4}\].*", text, re.M), [
+        rows = re.findall(r"^\| \d+ \| .*", self.history, re.M)
+        self.assertEqual(len(rows), len(expected))
+        # Only two titles need a rule exception. Keep every other cell exact.
+        for token, rule in ((33, "banned"), (43, "exclaim")):
+            link = f"](https://6529.io/meme-lab/{token})"
+            pattern = re.escape(link) + rf" <!-- writing: allow {rule}: [^<>]+ -->"
+            rows[token - 1], count = re.subn(pattern, link, rows[token - 1])
+            self.assertEqual(count, 1, f"Expected {rule} exception for title {token}")
+        self.assertEqual(rows, expected)
+        self.assertEqual(re.findall(r"^\| \[\d{4}\].*", self.history, re.M), [
             f"| [{year}](#{year}) | {count} | {issued[year]:,} |"
             for year, count in sorted(by_year.items())
         ])
