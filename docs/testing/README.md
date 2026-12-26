@@ -66,8 +66,9 @@ FOUNDRY_PROFILE=fork forge test --fork-url "$ETH_RPC_URL" --fork-block-number 26
 The [fork tests](../../fork/Mainnet.t.sol) read the deployed proxy, core,
 owner, extension set, transfer policy and all eleven code hashes. They check the
 ID counter and compare each [CSV entry](../editions.csv) with the supply, URI
-and mint origin at the pinned block. One Multicall3 read groups all 213
-lookups. The archive endpoint must accept a block hash for `eth_call`.
+and mint origin at the pinned block. One Multicall3 read groups the 213 edition
+lookups with a block number check. The archive endpoint must support a canonical
+block hash for `eth_call`.
 Gross issuance and burns come from the
 [transfer history](../editions.md#sources-and-reconciliation).
 

@@ -12,6 +12,11 @@ contract MainnetTest is Test {
         assertEq(block.number, vm.parseJsonUint(m, ".block"));
         IMemeLab lab = IMemeLab(vm.parseJsonAddress(m, ".contracts.proxy.address"));
         string[] memory lines = vm.split(vm.trim(vm.readFile("docs/editions.csv")), "\n");
+        assertEq(
+            vm.trim(lines[0]),
+            "id,title,artists,first_mint,last_mint,minted,burned,outstanding,origin,first_transaction,uri,last_transaction",
+            "unexpected edition columns"
+        );
         // See the _tokenCount entry in mainnet/core/storage.json.
         assertEq(lines.length - 1, uint256(vm.load(address(lab), bytes32(uint256(204)))));
         IMulticall3.Result[] memory results = readEditions(lab, lines.length - 1, m);
@@ -47,7 +52,12 @@ contract MainnetTest is Test {
         internal
         returns (IMulticall3.Result[] memory results)
     {
-        IMulticall3.Call[] memory calls = new IMulticall3.Call[](3 * count);
+        IMulticall3.Call[] memory calls = new IMulticall3.Call[](3 * count + 1);
+        // Bind the manifest hash used for eth_call to the fork height.
+        calls[3 * count] = IMulticall3.Call(
+            0xcA11bde05977b3631167028862bE2a173976CA11,
+            abi.encodeCall(IMulticall3.getBlockNumber, ())
+        );
         for (uint256 id = 1; id <= count; ++id) {
             uint256 i = 3 * (id - 1);
             calls[i] = IMulticall3.Call(address(lab), abi.encodeCall(lab.totalSupply, (id)));
@@ -60,10 +70,12 @@ contract MainnetTest is Test {
             vm.toString(data),
             '"},{"blockHash":"',
             vm.parseJsonString(manifest, ".blockHash"),
-            '"}]'
+            '","requireCanonical":true}]'
         );
         results = abi.decode(vm.rpc("eth_call", params), (IMulticall3.Result[]));
         assertEq(results.length, calls.length);
+        assertTrue(results[3 * count].success);
+        assertEq(abi.decode(results[3 * count].returnData, (uint256)), block.number);
     }
 
     function testPinnedMainnet() public view {
