@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@908c540300062bd5a7e473851cdb4282204cee09
+        with:
+          version: v1.7.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Check the verifier and link checker
+        run: python -m unittest discover -s tools -p "test_*.py"
+      - name: Check local links and rule references
+        run: |
+          python tools/check_markdown_links.py
+          python tools/reference.py
+      - name: Verify the compiler and rebuild all deployments
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ethereum/solc-bin/gh-pages/linux-amd64/solc-linux-amd64-v0.8.17+commit.8df45f5f -o "$RUNNER_TEMP/solc"
+          echo "99f2070b776e9714f1f76c43c229cf99b8978a92938ee8d2364c6de11c1a03d4  $RUNNER_TEMP/solc" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/solc"
+          python tools/verify.py --solc "$RUNNER_TEMP/solc"
+      - name: Test collection and integrations
+        run: |
+          forge fmt --check src test fork
+          forge test
+          python tools/coverage.py
+      - name: Check the mutation suite
+        run: python tools/mutation.py --solc "$RUNNER_TEMP/solc"

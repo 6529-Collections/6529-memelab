@@ -1,0 +1,9 @@
+out/
+cache/
+broadcast/
+__pycache__/
+.env*
+.codex/
+*.log
+coverage/
+lcov.info

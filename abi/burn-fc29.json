@@ -1,0 +1,1271 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "initialOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "BurnRedeemDoesNotExist",
+    "type": "error",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "BurnRedeemInactive",
+    "type": "error",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "InvalidBurnAmount",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "InvalidBurnSpec",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "InvalidData",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "InvalidInput",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "InvalidPaymentAmount",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "InvalidRedeemAmount",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "InvalidToken",
+    "type": "error",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "InvalidTokenSpec",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "NotAdmin",
+    "type": "error",
+    "inputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "name": "TransferFailure",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "UnsupportedContractVersion",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "AdminApproved",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "AdminRevoked",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "OwnershipTransferred",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "BURN_FEE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "MULTI_BURN_FEE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "airdrop",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "recipients",
+        "type": "address[]",
+        "internalType": "address[]"
+      },
+      {
+        "name": "amounts",
+        "type": "uint32[]",
+        "internalType": "uint32[]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "approveAdmin",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "admin",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "burnRedeem",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddresses",
+        "type": "address[]",
+        "internalType": "address[]"
+      },
+      {
+        "name": "instanceIds",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      },
+      {
+        "name": "burnRedeemCounts",
+        "type": "uint32[]",
+        "internalType": "uint32[]"
+      },
+      {
+        "name": "burnTokens",
+        "type": "tuple[][]",
+        "components": [
+          {
+            "name": "groupIndex",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "itemIndex",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "contractAddress",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "merkleProof",
+            "type": "bytes32[]",
+            "internalType": "bytes32[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnToken[][]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "burnRedeem",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "burnRedeemCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "burnTokens",
+        "type": "tuple[]",
+        "components": [
+          {
+            "name": "groupIndex",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "itemIndex",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "contractAddress",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "merkleProof",
+            "type": "bytes32[]",
+            "internalType": "bytes32[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnToken[]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "burnRedeemWithData",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "burnRedeemCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "burnTokens",
+        "type": "tuple[]",
+        "components": [
+          {
+            "name": "groupIndex",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "itemIndex",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "contractAddress",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "merkleProof",
+            "type": "bytes32[]",
+            "internalType": "bytes32[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnToken[]"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "getAdmins",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "admins",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getBurnRedeem",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum IBurnRedeemCore.StorageProtocol"
+          },
+          {
+            "name": "redeemedCount",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "redeemAmount",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "totalSupply",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "contractVersion",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "cost",
+            "type": "uint160",
+            "internalType": "uint160"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "burnSet",
+            "type": "tuple[]",
+            "components": [
+              {
+                "name": "requiredCount",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "items",
+                "type": "tuple[]",
+                "components": [
+                  {
+                    "name": "validationType",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.ValidationType"
+                  },
+                  {
+                    "name": "contractAddress",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "tokenSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.TokenSpec"
+                  },
+                  {
+                    "name": "burnSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.BurnSpec"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "uint72",
+                    "internalType": "uint72"
+                  },
+                  {
+                    "name": "minTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "maxTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "merkleRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnItem[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnGroup[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnRedeem"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getBurnRedeemForToken",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "burnRedeem",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum IBurnRedeemCore.StorageProtocol"
+          },
+          {
+            "name": "redeemedCount",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "redeemAmount",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "totalSupply",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "contractVersion",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "cost",
+            "type": "uint160",
+            "internalType": "uint160"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "burnSet",
+            "type": "tuple[]",
+            "components": [
+              {
+                "name": "requiredCount",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "items",
+                "type": "tuple[]",
+                "components": [
+                  {
+                    "name": "validationType",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.ValidationType"
+                  },
+                  {
+                    "name": "contractAddress",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "tokenSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.TokenSpec"
+                  },
+                  {
+                    "name": "burnSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.BurnSpec"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "uint72",
+                    "internalType": "uint72"
+                  },
+                  {
+                    "name": "minTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "maxTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "merkleRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnItem[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnGroup[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnRedeem"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getBurnRedeemToken",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "initializeBurnRedeem",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "burnRedeemParameters",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum IBurnRedeemCore.StorageProtocol"
+          },
+          {
+            "name": "redeemAmount",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "totalSupply",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "cost",
+            "type": "uint160",
+            "internalType": "uint160"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "burnSet",
+            "type": "tuple[]",
+            "components": [
+              {
+                "name": "requiredCount",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "items",
+                "type": "tuple[]",
+                "components": [
+                  {
+                    "name": "validationType",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.ValidationType"
+                  },
+                  {
+                    "name": "contractAddress",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "tokenSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.TokenSpec"
+                  },
+                  {
+                    "name": "burnSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.BurnSpec"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "uint72",
+                    "internalType": "uint72"
+                  },
+                  {
+                    "name": "minTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "maxTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "merkleRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnItem[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnGroup[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnRedeemParameters"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "isAdmin",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "admin",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "manifoldMembershipContract",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "onERC1155BatchReceived",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "from",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "ids",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      },
+      {
+        "name": "values",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "onERC1155Received",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "from",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "onERC721Received",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "from",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "owner",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "recoverERC721",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "tokenAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "destination",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "renounceOwnership",
+    "type": "function",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "revokeAdmin",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "admin",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "setMembershipAddress",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "addr",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "supportsInterface",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "interfaceId",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "tokenURI",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "uri",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "transferOwnership",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "updateBurnRedeem",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "burnRedeemParameters",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum IBurnRedeemCore.StorageProtocol"
+          },
+          {
+            "name": "redeemAmount",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "totalSupply",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "cost",
+            "type": "uint160",
+            "internalType": "uint160"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "burnSet",
+            "type": "tuple[]",
+            "components": [
+              {
+                "name": "requiredCount",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "items",
+                "type": "tuple[]",
+                "components": [
+                  {
+                    "name": "validationType",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.ValidationType"
+                  },
+                  {
+                    "name": "contractAddress",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "tokenSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.TokenSpec"
+                  },
+                  {
+                    "name": "burnSpec",
+                    "type": "uint8",
+                    "internalType": "enum IBurnRedeemCore.BurnSpec"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "uint72",
+                    "internalType": "uint72"
+                  },
+                  {
+                    "name": "minTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "maxTokenId",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "merkleRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnItem[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnGroup[]"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnRedeemParameters"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "updateURI",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "storageProtocol",
+        "type": "uint8",
+        "internalType": "enum IBurnRedeemCore.StorageProtocol"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "withdraw",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "recipient",
+        "type": "address",
+        "internalType": "address payable"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  }
+]

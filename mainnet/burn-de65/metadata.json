@@ -1,0 +1,1417 @@
+{
+  "compiler": {
+    "version": "0.8.17+commit.8df45f5f"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "AdminApproved",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "AdminRevoked",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "previousOwner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "OwnershipTransferred",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "BURN_FEE",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "MULTI_BURN_FEE",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address[]",
+            "name": "recipients",
+            "type": "address[]"
+          },
+          {
+            "internalType": "uint32[]",
+            "name": "amounts",
+            "type": "uint32[]"
+          }
+        ],
+        "name": "airdrop",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "admin",
+            "type": "address"
+          }
+        ],
+        "name": "approveAdmin",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address[]",
+            "name": "creatorContractAddresses",
+            "type": "address[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "instanceIds",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint32[]",
+            "name": "burnRedeemCounts",
+            "type": "uint32[]"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint48",
+                "name": "groupIndex",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "itemIndex",
+                "type": "uint48"
+              },
+              {
+                "internalType": "address",
+                "name": "contractAddress",
+                "type": "address"
+              },
+              {
+                "internalType": "uint256",
+                "name": "id",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32[]",
+                "name": "merkleProof",
+                "type": "bytes32[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnToken[][]",
+            "name": "burnTokens",
+            "type": "tuple[][]"
+          }
+        ],
+        "name": "burnRedeem",
+        "outputs": [],
+        "stateMutability": "payable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint32",
+            "name": "burnRedeemCount",
+            "type": "uint32"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint48",
+                "name": "groupIndex",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "itemIndex",
+                "type": "uint48"
+              },
+              {
+                "internalType": "address",
+                "name": "contractAddress",
+                "type": "address"
+              },
+              {
+                "internalType": "uint256",
+                "name": "id",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32[]",
+                "name": "merkleProof",
+                "type": "bytes32[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnToken[]",
+            "name": "burnTokens",
+            "type": "tuple[]"
+          }
+        ],
+        "name": "burnRedeem",
+        "outputs": [],
+        "stateMutability": "payable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getAdmins",
+        "outputs": [
+          {
+            "internalType": "address[]",
+            "name": "admins",
+            "type": "address[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getBurnRedeem",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint32",
+                "name": "redeemedCount",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint16",
+                "name": "redeemAmount",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint32",
+                "name": "totalSupply",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint8",
+                "name": "contractVersion",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint160",
+                "name": "cost",
+                "type": "uint160"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "uint256",
+                    "name": "requiredCount",
+                    "type": "uint256"
+                  },
+                  {
+                    "components": [
+                      {
+                        "internalType": "enum IBurnRedeemCore.ValidationType",
+                        "name": "validationType",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "address",
+                        "name": "contractAddress",
+                        "type": "address"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.TokenSpec",
+                        "name": "tokenSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.BurnSpec",
+                        "name": "burnSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "uint72",
+                        "name": "amount",
+                        "type": "uint72"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "minTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "maxTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "bytes32",
+                        "name": "merkleRoot",
+                        "type": "bytes32"
+                      }
+                    ],
+                    "internalType": "struct IBurnRedeemCore.BurnItem[]",
+                    "name": "items",
+                    "type": "tuple[]"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnGroup[]",
+                "name": "burnSet",
+                "type": "tuple[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnRedeem",
+            "name": "",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getBurnRedeemForToken",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint32",
+                "name": "redeemedCount",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint16",
+                "name": "redeemAmount",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint32",
+                "name": "totalSupply",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint8",
+                "name": "contractVersion",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint160",
+                "name": "cost",
+                "type": "uint160"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "uint256",
+                    "name": "requiredCount",
+                    "type": "uint256"
+                  },
+                  {
+                    "components": [
+                      {
+                        "internalType": "enum IBurnRedeemCore.ValidationType",
+                        "name": "validationType",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "address",
+                        "name": "contractAddress",
+                        "type": "address"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.TokenSpec",
+                        "name": "tokenSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.BurnSpec",
+                        "name": "burnSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "uint72",
+                        "name": "amount",
+                        "type": "uint72"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "minTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "maxTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "bytes32",
+                        "name": "merkleRoot",
+                        "type": "bytes32"
+                      }
+                    ],
+                    "internalType": "struct IBurnRedeemCore.BurnItem[]",
+                    "name": "items",
+                    "type": "tuple[]"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnGroup[]",
+                "name": "burnSet",
+                "type": "tuple[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnRedeem",
+            "name": "burnRedeem",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint16",
+                "name": "redeemAmount",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint32",
+                "name": "totalSupply",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint160",
+                "name": "cost",
+                "type": "uint160"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "uint256",
+                    "name": "requiredCount",
+                    "type": "uint256"
+                  },
+                  {
+                    "components": [
+                      {
+                        "internalType": "enum IBurnRedeemCore.ValidationType",
+                        "name": "validationType",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "address",
+                        "name": "contractAddress",
+                        "type": "address"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.TokenSpec",
+                        "name": "tokenSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.BurnSpec",
+                        "name": "burnSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "uint72",
+                        "name": "amount",
+                        "type": "uint72"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "minTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "maxTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "bytes32",
+                        "name": "merkleRoot",
+                        "type": "bytes32"
+                      }
+                    ],
+                    "internalType": "struct IBurnRedeemCore.BurnItem[]",
+                    "name": "items",
+                    "type": "tuple[]"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnGroup[]",
+                "name": "burnSet",
+                "type": "tuple[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnRedeemParameters",
+            "name": "burnRedeemParameters",
+            "type": "tuple"
+          }
+        ],
+        "name": "initializeBurnRedeem",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "admin",
+            "type": "address"
+          }
+        ],
+        "name": "isAdmin",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "manifoldMembershipContract",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "ids",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "values",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "name": "onERC1155BatchReceived",
+        "outputs": [
+          {
+            "internalType": "bytes4",
+            "name": "",
+            "type": "bytes4"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "name": "onERC1155Received",
+        "outputs": [
+          {
+            "internalType": "bytes4",
+            "name": "",
+            "type": "bytes4"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "name": "onERC721Received",
+        "outputs": [
+          {
+            "internalType": "bytes4",
+            "name": "",
+            "type": "bytes4"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "tokenAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "destination",
+            "type": "address"
+          }
+        ],
+        "name": "recoverERC721",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "renounceOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "admin",
+            "type": "address"
+          }
+        ],
+        "name": "revokeAdmin",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "addr",
+            "type": "address"
+          }
+        ],
+        "name": "setMembershipAddress",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes4",
+            "name": "interfaceId",
+            "type": "bytes4"
+          }
+        ],
+        "name": "supportsInterface",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          }
+        ],
+        "name": "tokenURI",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "uri",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "transferOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint16",
+                "name": "redeemAmount",
+                "type": "uint16"
+              },
+              {
+                "internalType": "uint32",
+                "name": "totalSupply",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint160",
+                "name": "cost",
+                "type": "uint160"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "uint256",
+                    "name": "requiredCount",
+                    "type": "uint256"
+                  },
+                  {
+                    "components": [
+                      {
+                        "internalType": "enum IBurnRedeemCore.ValidationType",
+                        "name": "validationType",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "address",
+                        "name": "contractAddress",
+                        "type": "address"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.TokenSpec",
+                        "name": "tokenSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "enum IBurnRedeemCore.BurnSpec",
+                        "name": "burnSpec",
+                        "type": "uint8"
+                      },
+                      {
+                        "internalType": "uint72",
+                        "name": "amount",
+                        "type": "uint72"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "minTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "uint256",
+                        "name": "maxTokenId",
+                        "type": "uint256"
+                      },
+                      {
+                        "internalType": "bytes32",
+                        "name": "merkleRoot",
+                        "type": "bytes32"
+                      }
+                    ],
+                    "internalType": "struct IBurnRedeemCore.BurnItem[]",
+                    "name": "items",
+                    "type": "tuple[]"
+                  }
+                ],
+                "internalType": "struct IBurnRedeemCore.BurnGroup[]",
+                "name": "burnSet",
+                "type": "tuple[]"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnRedeemParameters",
+            "name": "burnRedeemParameters",
+            "type": "tuple"
+          }
+        ],
+        "name": "updateBurnRedeem",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IBurnRedeemCore.StorageProtocol",
+            "name": "storageProtocol",
+            "type": "uint8"
+          },
+          {
+            "internalType": "string",
+            "name": "location",
+            "type": "string"
+          }
+        ],
+        "name": "updateURI",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address payable",
+            "name": "recipient",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "withdraw",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "approveAdmin(address)": {
+          "details": "See {IAdminControl-approveAdmin}."
+        },
+        "getAdmins()": {
+          "details": "See {IAdminControl-getAdmins}."
+        },
+        "isAdmin(address)": {
+          "details": "See {IAdminControl-isAdmin}."
+        },
+        "onERC1155BatchReceived(address,address,uint256[],uint256[],bytes)": {
+          "details": "See {IERC1155Receiver-onERC1155BatchReceived}."
+        },
+        "onERC1155Received(address,address,uint256,uint256,bytes)": {
+          "details": "See {IERC1155Receiver-onERC1155Received}."
+        },
+        "onERC721Received(address,address,uint256,bytes)": {
+          "details": "See {IERC721Receiver-onERC721Received}."
+        },
+        "owner()": {
+          "details": "Returns the address of the current owner."
+        },
+        "recoverERC721(address,uint256,address)": {
+          "details": "See {IBurnRedeemCore-recoverERC721}."
+        },
+        "renounceOwnership()": {
+          "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner."
+        },
+        "revokeAdmin(address)": {
+          "details": "See {IAdminControl-revokeAdmin}."
+        },
+        "setMembershipAddress(address)": {
+          "details": "See {IBurnRedeemCore-setManifoldMembership}."
+        },
+        "transferOwnership(address)": {
+          "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+        },
+        "withdraw(address,uint256)": {
+          "details": "See {IBurnRedeemCore-withdraw}."
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "airdrop(address,uint256,address[],uint32[])": {
+          "notice": "See {IBurnRedeemCore-airdrop}."
+        },
+        "burnRedeem(address,uint256,uint32,(uint48,uint48,address,uint256,bytes32[])[])": {
+          "notice": "See {IBurnRedeemCore-burnRedeem}."
+        },
+        "burnRedeem(address[],uint256[],uint32[],(uint48,uint48,address,uint256,bytes32[])[][])": {
+          "notice": "(Batch overload) see {IBurnRedeemCore-burnRedeem}."
+        },
+        "getBurnRedeem(address,uint256)": {
+          "notice": "See {IBurnRedeemCore-getBurnRedeem}."
+        },
+        "getBurnRedeemForToken(address,uint256)": {
+          "notice": "See {IBurnRedeemCore-getBurnRedeemForToken}."
+        },
+        "initializeBurnRedeem(address,uint256,(address,uint8,uint16,uint32,uint48,uint48,uint160,string,(uint256,(uint8,address,uint8,uint8,uint72,uint256,uint256,bytes32)[])[]))": {
+          "notice": "See {IERC1155BurnRedeem-initializeBurnRedeem}."
+        },
+        "tokenURI(address,uint256)": {
+          "notice": "See {ICreatorExtensionTokenURI-tokenURI}."
+        },
+        "updateBurnRedeem(address,uint256,(address,uint8,uint16,uint32,uint48,uint48,uint160,string,(uint256,(uint8,address,uint8,uint8,uint72,uint256,uint256,bytes32)[])[]))": {
+          "notice": "See {IERC1155BurnRedeem-updateBurnRedeem}."
+        },
+        "updateURI(address,uint256,uint8,string)": {
+          "notice": "See {IERC1155BurnRedeem-updateURI}."
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "contracts/manifold/burnredeem/ERC1155BurnRedeem.sol": "ERC1155BurnRedeem"
+    },
+    "evmVersion": "london",
+    "libraries": {
+      "contracts/manifold/burnredeem/BurnRedeemLib.sol:BurnRedeemLib": "0xf56dfc2f506f3fbe85d33fd70653d7bac0907d56"
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 150
+    },
+    "remappings": []
+  },
+  "sources": {
+    "@manifoldxyz/creator-core-solidity/contracts/core/CreatorCore.sol": {
+      "keccak256": "0x6e8b20c32d6122ed1d23af683260ea242f1197dc95b063b63ccfac5b90e65f31",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://bffa862c93d614e9d5727ff595cb8595dbb9eae43bfdf06f65c7331aec09c268",
+        "dweb:/ipfs/QmUsPC55S2vdfQWL3HQTYDz66yRFhdbPGCjr1NYyxBT83P"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/core/ICreatorCore.sol": {
+      "keccak256": "0x6bdcb757953594d3a259f1d68ec3d208ca42dba02115f08a6e32e2936ccb0349",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://dd1853dabcd57eb9b735b3991cf59259cd28cdeca1353495b5c59dc0db2d85df",
+        "dweb:/ipfs/QmfJLFZ7RoMvdR7kJLR7QmqreS1x5VNJSa7xvjVsC4mXte"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/core/IERC1155CreatorCore.sol": {
+      "keccak256": "0xc91d0050b622fbb41b7516c6a8c75ab6236e6a52feab681d36fb75b8b49fc8c0",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://f045081bb40c91837c076530bb07b9f8b7fa77cbd1191748a12920f01f1678f8",
+        "dweb:/ipfs/QmP5kx53wBz2eUqZV26ttYJmsHP7R9n3rF6dAbTjVPh5gL"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/extensions/ICreatorExtensionRoyalties.sol": {
+      "keccak256": "0xf61dcf7e6bc3e49e629630ad28377f079a31b154ecd0e604d1c0a51ae2a057f2",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://2fda5e6d49a47fbe347ed9198c1fff5555bd687a3a73d2a9f45d5c3a2d053e40",
+        "dweb:/ipfs/QmdrLJ3rscxvpMTjdRp1FyhPtYDTDL1CCQyhFeLFuFkFXH"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/extensions/ICreatorExtensionTokenURI.sol": {
+      "keccak256": "0x6c8ca804ee7dea9d78f0dacdd9233b1b75ca2b2fa517f52f0fdf6beb34780a51",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://4a04a6f0cce2bbdb022a8125e147519c7fbaa89692c8f0cfee69a67a2956316f",
+        "dweb:/ipfs/QmdUxwBEnFshm1j5FEcJctC7DbFWUznis2LaPcKR7FEZX7"
+      ]
+    },
+    "@manifoldxyz/libraries-solidity/contracts/access/AdminControl.sol": {
+      "keccak256": "0xaed5e7784e33745ab1b16f1d87b22084a8b25d531c1dcb8dc41fc2a89e2617da",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://44837a9cc639062b2d7424a10e9d579b8d3a9bc1cefede2cfbb917bee8f452ae",
+        "dweb:/ipfs/QmburkqmRDZYWjKPRUynhdfkAfP5QDKcXH4WCbH1JC8UDq"
+      ]
+    },
+    "@manifoldxyz/libraries-solidity/contracts/access/IAdminControl.sol": {
+      "keccak256": "0x7cc2e4e7d9052532f445e62ec1fa2f05cc0f5d1d8ee1fea913b43a132277bf2f",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://266618317d0654fe209b5450b8b5afa3a4a8d41294a2b37ddbae540099859887",
+        "dweb:/ipfs/QmYksDqoxhachoqZquXGtjfiuAWJ1rxAKLtUYPL3YboBkE"
+      ]
+    },
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol": {
+      "keccak256": "0x611aa3f23e59cfdd1863c536776407b3e33d695152a266fa7cfb34440a29a8a3",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://9b4b2110b7f2b3eb32951bc08046fa90feccffa594e1176cb91cdfb0e94726b4",
+        "dweb:/ipfs/QmSxLwYjicf9zWFuieRc8WQwE4FisA1Um5jp1iSa731TGt"
+      ]
+    },
+    "@openzeppelin/contracts/access/Ownable.sol": {
+      "keccak256": "0xa94b34880e3c1b0b931662cb1c09e5dfa6662f31cba80e07c5ee71cd135c9673",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://40fb1b5102468f783961d0af743f91b9980cf66b50d1d12009f6bb1869cea4d2",
+        "dweb:/ipfs/QmYqEbJML4jB1GHbzD4cUZDtJg5wVwNm3vDJq1GbyDus8y"
+      ]
+    },
+    "@openzeppelin/contracts/security/ReentrancyGuard.sol": {
+      "keccak256": "0x0e9621f60b2faabe65549f7ed0f24e8853a45c1b7990d47e8160e523683f3935",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://287a2f8d5814dd0f05f22b740f18ca8321acc21c9bd03a6cb2203ea626e2f3f2",
+        "dweb:/ipfs/QmZRQv9iuwU817VuqkA2WweiaibKii69x9QxYBBEfbNEud"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC1155/IERC1155.sol": {
+      "keccak256": "0x6392f2cfe3a5ee802227fe7a2dfd47096d881aec89bddd214b35c5b46d3cd941",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://bd9c47a375639888e726a99da718890ba16d17d7ad9eacb0ccc892d46d1b3ee0",
+        "dweb:/ipfs/Qmb41W5RUjy2sWg49A2rMnxekSeEk6SvGyJL5tyCCSr7un"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": {
+      "keccak256": "0xeb373f1fdc7b755c6a750123a9b9e3a8a02c1470042fd6505d875000a80bde0b",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://0e28648f994abf1d6bc345644a361cc0b7efa544f8bc0c8ec26011fed85a91ec",
+        "dweb:/ipfs/QmVVE7AiRjKaQYYji7TkjmTeVzGpNmms5eoxqTCfvvpj6D"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC721/IERC721.sol": {
+      "keccak256": "0xed6a749c5373af398105ce6ee3ac4763aa450ea7285d268c85d9eeca809cdb1f",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://20a97f891d06f0fe91560ea1a142aaa26fdd22bed1b51606b7d48f670deeb50f",
+        "dweb:/ipfs/QmTbCtZKChpaX5H2iRiTDMcSz29GSLCpTCDgJpcMR4wg8x"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": {
+      "keccak256": "0xa82b58eca1ee256be466e536706850163d2ec7821945abd6b4778cfb3bee37da",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6e75cf83beb757b8855791088546b8337e9d4684e169400c20d44a515353b708",
+        "dweb:/ipfs/QmYvPafLfoquiDMEj7CKHtvbgHu7TJNPSVPSCjrtjV8HjV"
+      ]
+    },
+    "@openzeppelin/contracts/utils/Context.sol": {
+      "keccak256": "0xe2e337e6dde9ef6b680e07338c493ebea1b5fd09b43424112868e9cc1706bca7",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6df0ddf21ce9f58271bdfaa85cde98b200ef242a05a3f85c2bc10a8294800a92",
+        "dweb:/ipfs/QmRK2Y5Yc6BK7tGKkgsgn3aJEQGi5aakeSPZvS65PV8Xp3"
+      ]
+    },
+    "@openzeppelin/contracts/utils/Strings.sol": {
+      "keccak256": "0xaf159a8b1923ad2a26d516089bceca9bdeaeacd04be50983ea00ba63070f08a3",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6f2cf1c531122bc7ca96b8c8db6a60deae60441e5223065e792553d4849b5638",
+        "dweb:/ipfs/QmPBdJmBBABMDCfyDjCbdxgiqRavgiSL88SYPGibgbPas9"
+      ]
+    },
+    "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol": {
+      "keccak256": "0x596ed72a251d391b814a4aa19d7acb02ebdcc92ba27d3fff74a6f0c158b12ab7",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://d5f49013d50b1011c842f76e96f3c3f146ca7cb15084c8805575e0e0e1a5c700",
+        "dweb:/ipfs/QmQ3n5qiuioUA74heD6ZddNkYg1kYihjQBNcy9zgwYXKgM"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+      "keccak256": "0xd10975de010d89fd1c78dc5e8a9a7e7f496198085c151648f20cba166b32582b",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://fb0048dee081f6fffa5f74afc3fb328483c2a30504e94a0ddd2a5114d731ec4d",
+        "dweb:/ipfs/QmZptt1nmYoA5SgjwnSgWqgUSDgm4q52Yos3xhnMv3MV43"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol": {
+      "keccak256": "0xc65c83c1039508fa7a42a09a3c6a32babd1c438ba4dbb23581255e784b5d5eed",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://a1b3b38db0f76429db899909025e534c366415e9ea8b5ddc4c8901e6a7fc1461",
+        "dweb:/ipfs/QmYv1KxyHjLEky9JWNSsSfpGJbiCxFyzVFgTwQKpiqYGUg"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+      "keccak256": "0x447a5f3ddc18419d41ff92b3773fb86471b1db25773e07f877f548918a185bf1",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://be161e54f24e5c6fae81a12db1a8ae87bc5ae1b0ddc805d82a1440a68455088f",
+        "dweb:/ipfs/QmP7C3CHdY9urF4dEMb9wmsp1wMxHF6nhA2yQE5SKiPAdy"
+      ]
+    },
+    "@openzeppelin/contracts/utils/structs/EnumerableSet.sol": {
+      "keccak256": "0x5050943b32b6a8f282573d166b2e9d87ab7eb4dbba4ab6acf36ecb54fe6995e4",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://d4831d777a29ebdf9f2caecd70e74b97bff1b70e53622fd0a02aed01e21c8271",
+        "dweb:/ipfs/QmUqurVVnCc7XkMxb2k23TVQUtuhHZduJ3hTZarTJrqU24"
+      ]
+    },
+    "contracts/libraries/manifold-membership/IManifoldMembership.sol": {
+      "keccak256": "0x7241904df8db1251bd48792a766c332e0cab42d3c92890c9a2140da30f081bfd",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://7ac807da7fd1b532b5c4048204faf339e08aaacc902bdf2e96c8d358d23ef197",
+        "dweb:/ipfs/QmZGDgwCnHeeBXmHxBZnD9ewdZHvt5e9ngwfuqBFz2HV7r"
+      ]
+    },
+    "contracts/manifold/burnredeem/BurnRedeemCore.sol": {
+      "keccak256": "0xaa2ff25d8cdb6f30737f75c8d89a1bc08663606d88d19111782c6f3f1729cf64",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://ac95ea2ee7984532cf31a5300a6e34d1bc7f243977eaa07ec158190854d6ac4d",
+        "dweb:/ipfs/QmauJpMKKM4iohT3ZjAyHZGtPrU8PQHU5oS2fQTtdLPrUU"
+      ]
+    },
+    "contracts/manifold/burnredeem/BurnRedeemLib.sol": {
+      "keccak256": "0x61245064e0b32f2213e6078143d95874196c77a4b9fd03b6e0a84c1af69f7907",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://b54051e9f208dd76e572141f0ba85521c3e92405a0f211c4ca410516f3b69d84",
+        "dweb:/ipfs/QmbbPEGVkGzh8m2cywqmG1ELucPbeQjmWKmzu6aKYMQTQT"
+      ]
+    },
+    "contracts/manifold/burnredeem/ERC1155BurnRedeem.sol": {
+      "keccak256": "0xee376062714abeaa128e3f0e7add7051910e26f9d0c5b66013bbcbe5d2570b60",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://e12b33658e22c7a6e45328178bd3e5fe52d647b97f38543e96641a128cc7d9de",
+        "dweb:/ipfs/QmfZWHk8KPGpjEp1nU2SakNDBkno2tFkB4T8o4pR4Svm3q"
+      ]
+    },
+    "contracts/manifold/burnredeem/IBurnRedeemCore.sol": {
+      "keccak256": "0x9b8ea50e98dea72a9e3931efe43528d0f1353de5b73bf17828f386eb71d297c4",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://8038d70405a4a80d4b4de5de1fe3629d19fb1f305c5411f2d6d493561669e079",
+        "dweb:/ipfs/QmXouK82S5Yn1Tc7XVjP2Wz4MsYHL64Mp6xpwmng2yhb4U"
+      ]
+    },
+    "contracts/manifold/burnredeem/IERC1155BurnRedeem.sol": {
+      "keccak256": "0xc1e192399cb0151c2e0d5c7414923f38f97328ee7ccefc4ef7956e7bfd56bdc7",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://9b88f2ed2d0113a5dae6095ead09b7f9b6cc7f3e25be93761ef697a3cfbc8d36",
+        "dweb:/ipfs/QmU7EJvUgqmXLAnKejRqbUQHmEgiTxvVnAQYp7XC9zDSSF"
+      ]
+    },
+    "contracts/manifold/burnredeem/Interfaces.sol": {
+      "keccak256": "0x320a2707b0c0253eecb31e89c963ef82df9c987b7bd7465490bcc3e72eb352ad",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://cbc09a98ac3b175cb366a8748af20f70a6b3d606f7e006e260b52c1df4615db9",
+        "dweb:/ipfs/QmRLuUVn19REqYntGXNNvmQmfgnREC2G9kDSSM9n45p5P8"
+      ]
+    }
+  },
+  "version": 1
+}

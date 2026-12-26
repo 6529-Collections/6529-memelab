@@ -1,0 +1,5 @@
+* text=auto eol=lf
+mainnet/**/sources/** -text -whitespace linguist-vendored
+mainnet/**/*.hex -diff
+**/metadata.json linguist-generated
+abi/** linguist-generated

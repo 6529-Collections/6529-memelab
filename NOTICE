@@ -1,0 +1,11 @@
+MemeLab contracts
+
+The archived sources retain their own SPDX notices (MIT or CC0-1.0).
+The archive records code from Manifold, OpenZeppelin and their dependencies.
+The forge-std submodule retains its upstream licenses.
+
+The Markdown link checker and its tests come from 6529 Stream,
+Copyright 2024-2026 6529 Collections, under the Apache License 2.0.
+https://github.com/6529-Collections/6529-stream/tree/c2824b4c6f1ee8736342edd5e516ad513d572494/tools
+
+The Apache License 2.0 in LICENSE covers the repository tooling and test harness.

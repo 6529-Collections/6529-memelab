@@ -1,0 +1,1014 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "delegationRegistry",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "AdminApproved",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "AdminRevoked",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ClaimInitialized",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "initializer",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ClaimMint",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ClaimMintBatch",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintCount",
+        "type": "uint16",
+        "indexed": false,
+        "internalType": "uint16"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ClaimMintProxy",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintCount",
+        "type": "uint16",
+        "indexed": false,
+        "internalType": "uint16"
+      },
+      {
+        "name": "proxy",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "mintFor",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ClaimUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "OwnershipTransferred",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "DELEGATION_REGISTRY",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "MEMBERSHIP_ADDRESS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "MINT_FEE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "MINT_FEE_MERKLE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "airdrop",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "recipients",
+        "type": "address[]",
+        "internalType": "address[]"
+      },
+      {
+        "name": "amounts",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "approveAdmin",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "admin",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "checkMintIndex",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintIndex",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "checkMintIndices",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintIndices",
+        "type": "uint32[]",
+        "internalType": "uint32[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "minted",
+        "type": "bool[]",
+        "internalType": "bool[]"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "extendTokenURI",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "locationChunk",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "getAdmins",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "admins",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getClaim",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "claim",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "total",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "totalMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "walletMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum ILazyPayableClaim.StorageProtocol"
+          },
+          {
+            "name": "merkleRoot",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "tokenId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "cost",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "erc20",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "internalType": "struct IERC1155LazyPayableClaim.Claim"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getClaimForToken",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "claim",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "total",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "totalMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "walletMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum ILazyPayableClaim.StorageProtocol"
+          },
+          {
+            "name": "merkleRoot",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "tokenId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "cost",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "erc20",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "internalType": "struct IERC1155LazyPayableClaim.Claim"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getTotalMints",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "minter",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "initializeClaim",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "claimParameters",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "totalMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "walletMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum ILazyPayableClaim.StorageProtocol"
+          },
+          {
+            "name": "merkleRoot",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "cost",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "erc20",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "internalType": "struct IERC1155LazyPayableClaim.ClaimParameters"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "isAdmin",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "admin",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "mint",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintIndex",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "merkleProof",
+        "type": "bytes32[]",
+        "internalType": "bytes32[]"
+      },
+      {
+        "name": "mintFor",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "mintBatch",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintCount",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "mintIndices",
+        "type": "uint32[]",
+        "internalType": "uint32[]"
+      },
+      {
+        "name": "merkleProofs",
+        "type": "bytes32[][]",
+        "internalType": "bytes32[][]"
+      },
+      {
+        "name": "mintFor",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "mintProxy",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "mintCount",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "mintIndices",
+        "type": "uint32[]",
+        "internalType": "uint32[]"
+      },
+      {
+        "name": "merkleProofs",
+        "type": "bytes32[][]",
+        "internalType": "bytes32[][]"
+      },
+      {
+        "name": "mintFor",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "owner",
+    "type": "function",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "renounceOwnership",
+    "type": "function",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "revokeAdmin",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "admin",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "setMembershipAddress",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "membershipAddress",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "supportsInterface",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "interfaceId",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "tokenURI",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "uri",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "name": "transferOwnership",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "updateClaim",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "claimParameters",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "totalMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "walletMax",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "startDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "endDate",
+            "type": "uint48",
+            "internalType": "uint48"
+          },
+          {
+            "name": "storageProtocol",
+            "type": "uint8",
+            "internalType": "enum ILazyPayableClaim.StorageProtocol"
+          },
+          {
+            "name": "merkleRoot",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "cost",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "paymentReceiver",
+            "type": "address",
+            "internalType": "address payable"
+          },
+          {
+            "name": "erc20",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "internalType": "struct IERC1155LazyPayableClaim.ClaimParameters"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "updateTokenURIParams",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "creatorContractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "storageProtocol",
+        "type": "uint8",
+        "internalType": "enum ILazyPayableClaim.StorageProtocol"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "withdraw",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "receiver",
+        "type": "address",
+        "internalType": "address payable"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  }
+]

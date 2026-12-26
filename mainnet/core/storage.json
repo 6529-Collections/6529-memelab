@@ -1,0 +1,445 @@
+{
+  "types": {
+    "t_bool": {
+      "label": "bool",
+      "encoding": "inplace",
+      "numberOfBytes": "1"
+    },
+    "t_uint8": {
+      "label": "uint8",
+      "encoding": "inplace",
+      "numberOfBytes": "1"
+    },
+    "t_uint16": {
+      "label": "uint16",
+      "encoding": "inplace",
+      "numberOfBytes": "2"
+    },
+    "t_address": {
+      "label": "address",
+      "encoding": "inplace",
+      "numberOfBytes": "20"
+    },
+    "t_bytes32": {
+      "label": "bytes32",
+      "encoding": "inplace",
+      "numberOfBytes": "32"
+    },
+    "t_uint256": {
+      "label": "uint256",
+      "encoding": "inplace",
+      "numberOfBytes": "32"
+    },
+    "t_string_storage": {
+      "label": "string",
+      "encoding": "bytes",
+      "numberOfBytes": "32"
+    },
+    "t_address_payable": {
+      "label": "address payable",
+      "encoding": "inplace",
+      "numberOfBytes": "20"
+    },
+    "t_struct(Set)2785_storage": {
+      "label": "struct EnumerableSet.Set",
+      "members": [
+        {
+          "slot": "0",
+          "type": "t_array(t_bytes32)dyn_storage",
+          "astId": 2780,
+          "label": "_values",
+          "offset": 0,
+          "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+        },
+        {
+          "slot": "1",
+          "type": "t_mapping(t_bytes32,t_uint256)",
+          "astId": 2784,
+          "label": "_indexes",
+          "offset": 0,
+          "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+        }
+      ],
+      "encoding": "inplace",
+      "numberOfBytes": "64"
+    },
+    "t_mapping(t_address,t_bool)": {
+      "key": "t_address",
+      "label": "mapping(address => bool)",
+      "value": "t_bool",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_array(t_uint256)47_storage": {
+      "base": "t_uint256",
+      "label": "uint256[47]",
+      "encoding": "inplace",
+      "numberOfBytes": "1504"
+    },
+    "t_array(t_uint256)49_storage": {
+      "base": "t_uint256",
+      "label": "uint256[49]",
+      "encoding": "inplace",
+      "numberOfBytes": "1568"
+    },
+    "t_array(t_uint256)50_storage": {
+      "base": "t_uint256",
+      "label": "uint256[50]",
+      "encoding": "inplace",
+      "numberOfBytes": "1600"
+    },
+    "t_array(t_bytes32)dyn_storage": {
+      "base": "t_bytes32",
+      "label": "bytes32[]",
+      "encoding": "dynamic_array",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_address,t_address)": {
+      "key": "t_address",
+      "label": "mapping(address => address)",
+      "value": "t_address",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_address,t_uint256)": {
+      "key": "t_address",
+      "label": "mapping(address => uint256)",
+      "value": "t_uint256",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_bytes32,t_uint256)": {
+      "key": "t_bytes32",
+      "label": "mapping(bytes32 => uint256)",
+      "value": "t_uint256",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_uint256,t_address)": {
+      "key": "t_uint256",
+      "label": "mapping(uint256 => address)",
+      "value": "t_address",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_uint256,t_uint256)": {
+      "key": "t_uint256",
+      "label": "mapping(uint256 => uint256)",
+      "value": "t_uint256",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_struct(AddressSet)3086_storage": {
+      "label": "struct EnumerableSet.AddressSet",
+      "members": [
+        {
+          "slot": "0",
+          "type": "t_struct(Set)2785_storage",
+          "astId": 3085,
+          "label": "_inner",
+          "offset": 0,
+          "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+        }
+      ],
+      "encoding": "inplace",
+      "numberOfBytes": "64"
+    },
+    "t_struct(RoyaltyConfig)4933_storage": {
+      "label": "struct CreatorCore.RoyaltyConfig",
+      "members": [
+        {
+          "slot": "0",
+          "type": "t_address_payable",
+          "astId": 4930,
+          "label": "receiver",
+          "offset": 0,
+          "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+        },
+        {
+          "slot": "0",
+          "type": "t_uint16",
+          "astId": 4932,
+          "label": "bps",
+          "offset": 20,
+          "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+        }
+      ],
+      "encoding": "inplace",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_address,t_string_storage)": {
+      "key": "t_address",
+      "label": "mapping(address => string)",
+      "value": "t_string_storage",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_uint256,t_string_storage)": {
+      "key": "t_uint256",
+      "label": "mapping(uint256 => string)",
+      "value": "t_string_storage",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_address,t_mapping(t_address,t_bool))": {
+      "key": "t_address",
+      "label": "mapping(address => mapping(address => bool))",
+      "value": "t_mapping(t_address,t_bool)",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_uint256,t_mapping(t_address,t_uint256))": {
+      "key": "t_uint256",
+      "label": "mapping(uint256 => mapping(address => uint256))",
+      "value": "t_mapping(t_address,t_uint256)",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage": {
+      "base": "t_struct(RoyaltyConfig)4933_storage",
+      "label": "struct CreatorCore.RoyaltyConfig[]",
+      "encoding": "dynamic_array",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_address,t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage)": {
+      "key": "t_address",
+      "label": "mapping(address => struct CreatorCore.RoyaltyConfig[])",
+      "value": "t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    },
+    "t_mapping(t_uint256,t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage)": {
+      "key": "t_uint256",
+      "label": "mapping(uint256 => struct CreatorCore.RoyaltyConfig[])",
+      "value": "t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage",
+      "encoding": "mapping",
+      "numberOfBytes": "32"
+    }
+  },
+  "storage": [
+    {
+      "slot": "0",
+      "type": "t_uint8",
+      "astId": 370,
+      "label": "_initialized",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "0",
+      "type": "t_bool",
+      "astId": 373,
+      "label": "_initializing",
+      "offset": 1,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "1",
+      "type": "t_array(t_uint256)50_storage",
+      "astId": 2221,
+      "label": "__gap",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "51",
+      "type": "t_address",
+      "astId": 242,
+      "label": "_owner",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "52",
+      "type": "t_array(t_uint256)49_storage",
+      "astId": 362,
+      "label": "__gap",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "101",
+      "type": "t_uint256",
+      "astId": 2289,
+      "label": "_status",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "102",
+      "type": "t_struct(AddressSet)3086_storage",
+      "astId": 18,
+      "label": "_admins",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "104",
+      "type": "t_array(t_uint256)50_storage",
+      "astId": 2265,
+      "label": "__gap",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "154",
+      "type": "t_mapping(t_uint256,t_mapping(t_address,t_uint256))",
+      "astId": 543,
+      "label": "_balances",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "155",
+      "type": "t_mapping(t_address,t_mapping(t_address,t_bool))",
+      "astId": 549,
+      "label": "_operatorApprovals",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "156",
+      "type": "t_string_storage",
+      "astId": 551,
+      "label": "_uri",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "157",
+      "type": "t_array(t_uint256)47_storage",
+      "astId": 1758,
+      "label": "__gap",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "204",
+      "type": "t_uint256",
+      "astId": 4892,
+      "label": "_tokenCount",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "205",
+      "type": "t_address",
+      "astId": 4894,
+      "label": "_approveTransferBase",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "206",
+      "type": "t_struct(AddressSet)3086_storage",
+      "astId": 4897,
+      "label": "_extensions",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "208",
+      "type": "t_struct(AddressSet)3086_storage",
+      "astId": 4900,
+      "label": "_blacklistedExtensions",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "210",
+      "type": "t_mapping(t_address,t_address)",
+      "astId": 4904,
+      "label": "_extensionPermissions",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "211",
+      "type": "t_mapping(t_address,t_bool)",
+      "astId": 4908,
+      "label": "_extensionApproveTransfers",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "212",
+      "type": "t_mapping(t_uint256,t_address)",
+      "astId": 4912,
+      "label": "_tokensExtension",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "213",
+      "type": "t_mapping(t_address,t_string_storage)",
+      "astId": 4916,
+      "label": "_extensionBaseURI",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "214",
+      "type": "t_mapping(t_address,t_bool)",
+      "astId": 4920,
+      "label": "_extensionBaseURIIdentical",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "215",
+      "type": "t_mapping(t_address,t_string_storage)",
+      "astId": 4924,
+      "label": "_extensionURIPrefix",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "216",
+      "type": "t_mapping(t_uint256,t_string_storage)",
+      "astId": 4928,
+      "label": "_tokenURIs",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "217",
+      "type": "t_mapping(t_address,t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage)",
+      "astId": 4939,
+      "label": "_extensionRoyalty",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "218",
+      "type": "t_mapping(t_uint256,t_array(t_struct(RoyaltyConfig)4933_storage)dyn_storage)",
+      "astId": 4945,
+      "label": "_tokenRoyalty",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "219",
+      "type": "t_string_storage",
+      "astId": 5980,
+      "label": "name",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "220",
+      "type": "t_string_storage",
+      "astId": 5982,
+      "label": "symbol",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    },
+    {
+      "slot": "221",
+      "type": "t_mapping(t_uint256,t_uint256)",
+      "astId": 3389,
+      "label": "_totalSupply",
+      "offset": 0,
+      "contract": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation"
+    }
+  ]
+}

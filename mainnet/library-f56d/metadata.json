@@ -1,0 +1,244 @@
+{
+  "compiler": {
+    "version": "0.8.17+commit.8df45f5f"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "initializer",
+            "type": "address"
+          }
+        ],
+        "name": "BurnRedeemInitialized",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint32",
+            "name": "redeemedCount",
+            "type": "uint32"
+          }
+        ],
+        "name": "BurnRedeemMint",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "BurnRedeemUpdated",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "components": [
+              {
+                "internalType": "enum IBurnRedeemCore.ValidationType",
+                "name": "validationType",
+                "type": "IBurnRedeemCore.ValidationType"
+              },
+              {
+                "internalType": "address",
+                "name": "contractAddress",
+                "type": "address"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.TokenSpec",
+                "name": "tokenSpec",
+                "type": "IBurnRedeemCore.TokenSpec"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.BurnSpec",
+                "name": "burnSpec",
+                "type": "IBurnRedeemCore.BurnSpec"
+              },
+              {
+                "internalType": "uint72",
+                "name": "amount",
+                "type": "uint72"
+              },
+              {
+                "internalType": "uint256",
+                "name": "minTokenId",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxTokenId",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "merkleRoot",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnItem",
+            "name": "burnItem",
+            "type": "tuple"
+          },
+          {
+            "internalType": "address",
+            "name": "contractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32[]",
+            "name": "merkleProof",
+            "type": "bytes32[]"
+          }
+        ],
+        "name": "validateBurnItem",
+        "outputs": [],
+        "stateMutability": "pure",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "author": "manifold.xyz",
+      "kind": "dev",
+      "methods": {},
+      "title": "Burn Redeem Lib",
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "initialize(address,uint8,uint256,IBurnRedeemCore.BurnRedeem storage,IBurnRedeemCore.BurnRedeemParameters)": {
+          "notice": "Initialiazes a burn redeem with base parameters"
+        },
+        "syncTotalSupply(IBurnRedeemCore.BurnRedeem storage)": {
+          "notice": "Helper to update total supply if redeemedCount exceeds totalSupply after airdrop or instance update."
+        },
+        "update(address,uint256,IBurnRedeemCore.BurnRedeem storage,IBurnRedeemCore.BurnRedeemParameters)": {
+          "notice": "Updates a burn redeem with base parameters"
+        }
+      },
+      "notice": "Library for Burn Redeem shared extensions.",
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "contracts/manifold/burnredeem/BurnRedeemLib.sol": "BurnRedeemLib"
+    },
+    "evmVersion": "london",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 150
+    },
+    "remappings": []
+  },
+  "sources": {
+    "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": {
+      "keccak256": "0xeb373f1fdc7b755c6a750123a9b9e3a8a02c1470042fd6505d875000a80bde0b",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://0e28648f994abf1d6bc345644a361cc0b7efa544f8bc0c8ec26011fed85a91ec",
+        "dweb:/ipfs/QmVVE7AiRjKaQYYji7TkjmTeVzGpNmms5eoxqTCfvvpj6D"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": {
+      "keccak256": "0xa82b58eca1ee256be466e536706850163d2ec7821945abd6b4778cfb3bee37da",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6e75cf83beb757b8855791088546b8337e9d4684e169400c20d44a515353b708",
+        "dweb:/ipfs/QmYvPafLfoquiDMEj7CKHtvbgHu7TJNPSVPSCjrtjV8HjV"
+      ]
+    },
+    "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol": {
+      "keccak256": "0x596ed72a251d391b814a4aa19d7acb02ebdcc92ba27d3fff74a6f0c158b12ab7",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://d5f49013d50b1011c842f76e96f3c3f146ca7cb15084c8805575e0e0e1a5c700",
+        "dweb:/ipfs/QmQ3n5qiuioUA74heD6ZddNkYg1kYihjQBNcy9zgwYXKgM"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+      "keccak256": "0x447a5f3ddc18419d41ff92b3773fb86471b1db25773e07f877f548918a185bf1",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://be161e54f24e5c6fae81a12db1a8ae87bc5ae1b0ddc805d82a1440a68455088f",
+        "dweb:/ipfs/QmP7C3CHdY9urF4dEMb9wmsp1wMxHF6nhA2yQE5SKiPAdy"
+      ]
+    },
+    "contracts/manifold/burnredeem/BurnRedeemLib.sol": {
+      "keccak256": "0x61245064e0b32f2213e6078143d95874196c77a4b9fd03b6e0a84c1af69f7907",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://b54051e9f208dd76e572141f0ba85521c3e92405a0f211c4ca410516f3b69d84",
+        "dweb:/ipfs/QmbbPEGVkGzh8m2cywqmG1ELucPbeQjmWKmzu6aKYMQTQT"
+      ]
+    },
+    "contracts/manifold/burnredeem/IBurnRedeemCore.sol": {
+      "keccak256": "0x9b8ea50e98dea72a9e3931efe43528d0f1353de5b73bf17828f386eb71d297c4",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://8038d70405a4a80d4b4de5de1fe3629d19fb1f305c5411f2d6d493561669e079",
+        "dweb:/ipfs/QmXouK82S5Yn1Tc7XVjP2Wz4MsYHL64Mp6xpwmng2yhb4U"
+      ]
+    }
+  },
+  "version": 1
+}

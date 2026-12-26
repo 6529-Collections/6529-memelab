@@ -1,0 +1,147 @@
+[
+  {
+    "name": "BurnRedeemInitialized",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "initializer",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "BurnRedeemMint",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "redeemedCount",
+        "type": "uint32",
+        "indexed": false,
+        "internalType": "uint32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "BurnRedeemUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "creatorContract",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "instanceId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "validateBurnItem",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "burnItem",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "validationType",
+            "type": "IBurnRedeemCore.ValidationType",
+            "internalType": "enum IBurnRedeemCore.ValidationType"
+          },
+          {
+            "name": "contractAddress",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "tokenSpec",
+            "type": "IBurnRedeemCore.TokenSpec",
+            "internalType": "enum IBurnRedeemCore.TokenSpec"
+          },
+          {
+            "name": "burnSpec",
+            "type": "IBurnRedeemCore.BurnSpec",
+            "internalType": "enum IBurnRedeemCore.BurnSpec"
+          },
+          {
+            "name": "amount",
+            "type": "uint72",
+            "internalType": "uint72"
+          },
+          {
+            "name": "minTokenId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maxTokenId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "merkleRoot",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "internalType": "struct IBurnRedeemCore.BurnItem"
+      },
+      {
+        "name": "contractAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "merkleProof",
+        "type": "bytes32[]",
+        "internalType": "bytes32[]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "pure"
+  }
+]

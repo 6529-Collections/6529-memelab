@@ -1,0 +1,352 @@
+{
+  "compiler": {
+    "version": "0.8.17+commit.8df45f5f"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [],
+        "name": "BurnRedeemAlreadyInitialized",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "name": "BurnRedeemDoesNotExist",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidBurnItem",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidBurnToken",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidDates",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidInput",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidMerkleProof",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidPaymentReceiver",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidRedeemAmount",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidStorageProtocol",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "name": "InvalidToken",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "initializer",
+            "type": "address"
+          }
+        ],
+        "name": "BurnRedeemInitialized",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint32",
+            "name": "redeemedCount",
+            "type": "uint32"
+          },
+          {
+            "indexed": false,
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "name": "BurnRedeemMint",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "BurnRedeemUpdated",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "components": [
+              {
+                "internalType": "enum IBurnRedeemCore.ValidationType",
+                "name": "validationType",
+                "type": "IBurnRedeemCore.ValidationType"
+              },
+              {
+                "internalType": "address",
+                "name": "contractAddress",
+                "type": "address"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.TokenSpec",
+                "name": "tokenSpec",
+                "type": "IBurnRedeemCore.TokenSpec"
+              },
+              {
+                "internalType": "enum IBurnRedeemCore.BurnSpec",
+                "name": "burnSpec",
+                "type": "IBurnRedeemCore.BurnSpec"
+              },
+              {
+                "internalType": "uint72",
+                "name": "amount",
+                "type": "uint72"
+              },
+              {
+                "internalType": "uint256",
+                "name": "minTokenId",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxTokenId",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "merkleRoot",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IBurnRedeemCore.BurnItem",
+            "name": "burnItem",
+            "type": "tuple"
+          },
+          {
+            "internalType": "address",
+            "name": "contractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32[]",
+            "name": "merkleProof",
+            "type": "bytes32[]"
+          }
+        ],
+        "name": "validateBurnItem",
+        "outputs": [],
+        "stateMutability": "pure",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "author": "manifold.xyz",
+      "kind": "dev",
+      "methods": {},
+      "title": "Burn Redeem Lib",
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "initialize(address,uint8,uint256,IBurnRedeemCore.BurnRedeem storage,IBurnRedeemCore.BurnRedeemParameters)": {
+          "notice": "Initialiazes a burn redeem with base parameters"
+        },
+        "syncTotalSupply(IBurnRedeemCore.BurnRedeem storage)": {
+          "notice": "Helper to update total supply if redeemedCount exceeds totalSupply after airdrop or instance update."
+        },
+        "update(address,uint256,IBurnRedeemCore.BurnRedeem storage,IBurnRedeemCore.BurnRedeemParameters)": {
+          "notice": "Updates a burn redeem with base parameters"
+        }
+      },
+      "notice": "Library for Burn Redeem shared extensions.",
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "contracts/burnredeem/BurnRedeemLib.sol": "BurnRedeemLib"
+    },
+    "evmVersion": "london",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 150
+    },
+    "remappings": [
+      ":@ensdomains/=node_modules/@ensdomains/",
+      ":@manifoldxyz/=node_modules/@manifoldxyz/",
+      ":@openzeppelin/=node_modules/@openzeppelin/",
+      ":create2-helpers/=lib/create2-helpers/src/",
+      ":create2-scripts/=lib/create2-helpers/script/",
+      ":creator-core-solidity/=lib/creator-core-solidity/contracts/",
+      ":ds-test/=lib/forge-std/lib/ds-test/src/",
+      ":erc4626-tests/=lib/openzeppelin-contracts-upgradeable/lib/erc4626-tests/",
+      ":eth-gas-reporter/=node_modules/eth-gas-reporter/",
+      ":forge-std/=lib/forge-std/src/",
+      ":hardhat/=node_modules/hardhat/",
+      ":libraries-solidity/=lib/libraries-solidity/contracts/",
+      ":murky/=lib/murky/src/",
+      ":openzeppelin-contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/",
+      ":openzeppelin-contracts/=lib/openzeppelin-contracts/",
+      ":operator-filter-registry/=node_modules/operator-filter-registry/",
+      ":truffle/=node_modules/truffle/",
+      "lib/forge-std:ds-test/=lib/forge-std/lib/ds-test/src/",
+      "lib/murky:ds-test/=lib/murky/lib/forge-std/lib/ds-test/src/",
+      "lib/murky:forge-std/=lib/murky/lib/forge-std/src/",
+      "lib/murky:openzeppelin-contracts/=lib/murky/lib/openzeppelin-contracts/",
+      "lib/openzeppelin-contracts-upgradeable:ds-test/=lib/openzeppelin-contracts-upgradeable/lib/forge-std/lib/ds-test/src/",
+      "lib/openzeppelin-contracts-upgradeable:erc4626-tests/=lib/openzeppelin-contracts-upgradeable/lib/erc4626-tests/",
+      "lib/openzeppelin-contracts-upgradeable:forge-std/=lib/openzeppelin-contracts-upgradeable/lib/forge-std/src/",
+      "lib/openzeppelin-contracts-upgradeable:openzeppelin/=lib/openzeppelin-contracts-upgradeable/contracts/",
+      "lib/openzeppelin-contracts:ds-test/=lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/",
+      "lib/openzeppelin-contracts:erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "lib/openzeppelin-contracts:forge-std/=lib/openzeppelin-contracts/lib/forge-std/src/",
+      "lib/openzeppelin-contracts:openzeppelin/=lib/openzeppelin-contracts/contracts/",
+      "lib/operator-filter-registry:ds-test/=lib/operator-filter-registry/lib/ds-test/src/",
+      "lib/operator-filter-registry:erc4626-tests/=lib/operator-filter-registry/lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "lib/operator-filter-registry:forge-std/=lib/operator-filter-registry/lib/forge-std/src/",
+      "lib/operator-filter-registry:openzeppelin-contracts-upgradeable/=lib/operator-filter-registry/lib/openzeppelin-contracts-upgradeable/contracts/",
+      "lib/operator-filter-registry:openzeppelin-contracts/=lib/operator-filter-registry/lib/openzeppelin-contracts/contracts/"
+    ]
+  },
+  "sources": {
+    "contracts/burnredeem/BurnRedeemLib.sol": {
+      "keccak256": "0x90b553719304e26c70d8bd4c4cc16e3ed98d174df4a2e86fe077dac0bc1658cb",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://8ecca373e85e0f0935ecabbc425c2aed15208c04cb5f4c6cb61978be0468c370",
+        "dweb:/ipfs/QmcyifCUh9xgvwXJcCPmevGyeiSh22XSkYYSkFdKqFLVYC"
+      ]
+    },
+    "contracts/burnredeem/IBurnRedeemCore.sol": {
+      "keccak256": "0x124bc3dc20017b03e04fa09df9651b57504464528be9ef0d77cb51748bedc503",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://9d2e8c10dfc0f7c8c3071bd5b02e7f4b8d9a8589ca26e1aa3912a919162dc63f",
+        "dweb:/ipfs/QmfAgETnpatoRAc7hGNbdyFptQVNcq5vqdhtPD7k8BN6Yj"
+      ]
+    },
+    "node_modules/@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol": {
+      "keccak256": "0xeb373f1fdc7b755c6a750123a9b9e3a8a02c1470042fd6505d875000a80bde0b",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://0e28648f994abf1d6bc345644a361cc0b7efa544f8bc0c8ec26011fed85a91ec",
+        "dweb:/ipfs/QmVVE7AiRjKaQYYji7TkjmTeVzGpNmms5eoxqTCfvvpj6D"
+      ]
+    },
+    "node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": {
+      "keccak256": "0xa82b58eca1ee256be466e536706850163d2ec7821945abd6b4778cfb3bee37da",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6e75cf83beb757b8855791088546b8337e9d4684e169400c20d44a515353b708",
+        "dweb:/ipfs/QmYvPafLfoquiDMEj7CKHtvbgHu7TJNPSVPSCjrtjV8HjV"
+      ]
+    },
+    "node_modules/@openzeppelin/contracts/utils/cryptography/MerkleProof.sol": {
+      "keccak256": "0xd466e8b07f4c6220eac16da5127f3ff142e65f0c15c03c7d38f257b02c8585e1",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://e6b3cab69f655e40117bbdd8e68d7423f26d1b24248fb189c295f08de8940616",
+        "dweb:/ipfs/QmWoyRthsBDMa7gJpH5UCjpa8uNUQfyaGbSgY3uvhBH9F3"
+      ]
+    },
+    "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+      "keccak256": "0x447a5f3ddc18419d41ff92b3773fb86471b1db25773e07f877f548918a185bf1",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://be161e54f24e5c6fae81a12db1a8ae87bc5ae1b0ddc805d82a1440a68455088f",
+        "dweb:/ipfs/QmP7C3CHdY9urF4dEMb9wmsp1wMxHF6nhA2yQE5SKiPAdy"
+      ]
+    }
+  },
+  "version": 1
+}

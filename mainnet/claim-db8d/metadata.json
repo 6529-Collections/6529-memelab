@@ -1,0 +1,1324 @@
+{
+  "compiler": {
+    "version": "0.8.17+commit.8df45f5f"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "delegationRegistry",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "AdminApproved",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "AdminRevoked",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "initializer",
+            "type": "address"
+          }
+        ],
+        "name": "ClaimInitialized",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "ClaimMint",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint16",
+            "name": "mintCount",
+            "type": "uint16"
+          }
+        ],
+        "name": "ClaimMintBatch",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint16",
+            "name": "mintCount",
+            "type": "uint16"
+          },
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "proxy",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "mintFor",
+            "type": "address"
+          }
+        ],
+        "name": "ClaimMintProxy",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "creatorContract",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "ClaimUpdated",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "previousOwner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "OwnershipTransferred",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "DELEGATION_REGISTRY",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "MEMBERSHIP_ADDRESS",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "MINT_FEE",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "MINT_FEE_MERKLE",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address[]",
+            "name": "recipients",
+            "type": "address[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "amounts",
+            "type": "uint256[]"
+          }
+        ],
+        "name": "airdrop",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "admin",
+            "type": "address"
+          }
+        ],
+        "name": "approveAdmin",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint32",
+            "name": "mintIndex",
+            "type": "uint32"
+          }
+        ],
+        "name": "checkMintIndex",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint32[]",
+            "name": "mintIndices",
+            "type": "uint32[]"
+          }
+        ],
+        "name": "checkMintIndices",
+        "outputs": [
+          {
+            "internalType": "bool[]",
+            "name": "minted",
+            "type": "bool[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "locationChunk",
+            "type": "string"
+          }
+        ],
+        "name": "extendTokenURI",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getAdmins",
+        "outputs": [
+          {
+            "internalType": "address[]",
+            "name": "admins",
+            "type": "address[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getClaim",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "uint32",
+                "name": "total",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "totalMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "walletMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "enum ILazyPayableClaim.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "merkleRoot",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "tokenId",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "cost",
+                "type": "uint256"
+              },
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "erc20",
+                "type": "address"
+              }
+            ],
+            "internalType": "struct IERC1155LazyPayableClaim.Claim",
+            "name": "claim",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getClaimForToken",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint32",
+                "name": "total",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "totalMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "walletMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "enum ILazyPayableClaim.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "merkleRoot",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "tokenId",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "cost",
+                "type": "uint256"
+              },
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "erc20",
+                "type": "address"
+              }
+            ],
+            "internalType": "struct IERC1155LazyPayableClaim.Claim",
+            "name": "claim",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "minter",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getTotalMints",
+        "outputs": [
+          {
+            "internalType": "uint32",
+            "name": "",
+            "type": "uint32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint32",
+                "name": "totalMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "walletMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "enum ILazyPayableClaim.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "merkleRoot",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "cost",
+                "type": "uint256"
+              },
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "erc20",
+                "type": "address"
+              }
+            ],
+            "internalType": "struct IERC1155LazyPayableClaim.ClaimParameters",
+            "name": "claimParameters",
+            "type": "tuple"
+          }
+        ],
+        "name": "initializeClaim",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "admin",
+            "type": "address"
+          }
+        ],
+        "name": "isAdmin",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint32",
+            "name": "mintIndex",
+            "type": "uint32"
+          },
+          {
+            "internalType": "bytes32[]",
+            "name": "merkleProof",
+            "type": "bytes32[]"
+          },
+          {
+            "internalType": "address",
+            "name": "mintFor",
+            "type": "address"
+          }
+        ],
+        "name": "mint",
+        "outputs": [],
+        "stateMutability": "payable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint16",
+            "name": "mintCount",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint32[]",
+            "name": "mintIndices",
+            "type": "uint32[]"
+          },
+          {
+            "internalType": "bytes32[][]",
+            "name": "merkleProofs",
+            "type": "bytes32[][]"
+          },
+          {
+            "internalType": "address",
+            "name": "mintFor",
+            "type": "address"
+          }
+        ],
+        "name": "mintBatch",
+        "outputs": [],
+        "stateMutability": "payable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint16",
+            "name": "mintCount",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint32[]",
+            "name": "mintIndices",
+            "type": "uint32[]"
+          },
+          {
+            "internalType": "bytes32[][]",
+            "name": "merkleProofs",
+            "type": "bytes32[][]"
+          },
+          {
+            "internalType": "address",
+            "name": "mintFor",
+            "type": "address"
+          }
+        ],
+        "name": "mintProxy",
+        "outputs": [],
+        "stateMutability": "payable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "renounceOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "admin",
+            "type": "address"
+          }
+        ],
+        "name": "revokeAdmin",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "membershipAddress",
+            "type": "address"
+          }
+        ],
+        "name": "setMembershipAddress",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes4",
+            "name": "interfaceId",
+            "type": "bytes4"
+          }
+        ],
+        "name": "supportsInterface",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tokenId",
+            "type": "uint256"
+          }
+        ],
+        "name": "tokenURI",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "uri",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "transferOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint32",
+                "name": "totalMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "walletMax",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint48",
+                "name": "startDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "uint48",
+                "name": "endDate",
+                "type": "uint48"
+              },
+              {
+                "internalType": "enum ILazyPayableClaim.StorageProtocol",
+                "name": "storageProtocol",
+                "type": "uint8"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "merkleRoot",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "string",
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "cost",
+                "type": "uint256"
+              },
+              {
+                "internalType": "address payable",
+                "name": "paymentReceiver",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "erc20",
+                "type": "address"
+              }
+            ],
+            "internalType": "struct IERC1155LazyPayableClaim.ClaimParameters",
+            "name": "claimParameters",
+            "type": "tuple"
+          }
+        ],
+        "name": "updateClaim",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "creatorContractAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "instanceId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum ILazyPayableClaim.StorageProtocol",
+            "name": "storageProtocol",
+            "type": "uint8"
+          },
+          {
+            "internalType": "string",
+            "name": "location",
+            "type": "string"
+          }
+        ],
+        "name": "updateTokenURIParams",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address payable",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "withdraw",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "author": "manifold.xyz",
+      "kind": "dev",
+      "methods": {
+        "approveAdmin(address)": {
+          "details": "See {IAdminControl-approveAdmin}."
+        },
+        "getAdmins()": {
+          "details": "See {IAdminControl-getAdmins}."
+        },
+        "isAdmin(address)": {
+          "details": "See {IAdminControl-isAdmin}."
+        },
+        "owner()": {
+          "details": "Returns the address of the current owner."
+        },
+        "renounceOwnership()": {
+          "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner."
+        },
+        "revokeAdmin(address)": {
+          "details": "See {IAdminControl-revokeAdmin}."
+        },
+        "transferOwnership(address)": {
+          "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+        }
+      },
+      "title": "Lazy Payable Claim",
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "airdrop(address,uint256,address[],uint256[])": {
+          "notice": "See {IERC1155LazyPayableClaim-airdrop}."
+        },
+        "checkMintIndex(address,uint256,uint32)": {
+          "notice": "See {ILazyPayableClaim-checkMintIndex}."
+        },
+        "checkMintIndices(address,uint256,uint32[])": {
+          "notice": "See {ILazyPayableClaim-checkMintIndices}."
+        },
+        "extendTokenURI(address,uint256,string)": {
+          "notice": "See {IERC1155LazyClaim-extendTokenURI}."
+        },
+        "getClaim(address,uint256)": {
+          "notice": "See {IERC1155LazyClaim-getClaim}."
+        },
+        "getClaimForToken(address,uint256)": {
+          "notice": "See {IERC1155LazyClaim-getClaimForToken}."
+        },
+        "getTotalMints(address,address,uint256)": {
+          "notice": "See {ILazyPayableClaim-getTotalMints}."
+        },
+        "initializeClaim(address,uint256,(uint32,uint32,uint48,uint48,uint8,bytes32,string,uint256,address,address))": {
+          "notice": "See {IERC1155LazyClaim-initializeClaim}."
+        },
+        "mint(address,uint256,uint32,bytes32[],address)": {
+          "notice": "See {ILazyPayableClaim-mint}."
+        },
+        "mintBatch(address,uint256,uint16,uint32[],bytes32[][],address)": {
+          "notice": "See {ILazyPayableClaim-mintBatch}."
+        },
+        "mintProxy(address,uint256,uint16,uint32[],bytes32[][],address)": {
+          "notice": "See {ILazyPayableClaim-mintProxy}."
+        },
+        "setMembershipAddress(address)": {
+          "notice": "See {ILazyPayableClaim-setMembershipAddress}."
+        },
+        "tokenURI(address,uint256)": {
+          "notice": "See {ICreatorExtensionTokenURI-tokenURI}."
+        },
+        "updateClaim(address,uint256,(uint32,uint32,uint48,uint48,uint8,bytes32,string,uint256,address,address))": {
+          "notice": "See {IERC1155LazyClaim-updateClaim}."
+        },
+        "updateTokenURIParams(address,uint256,uint8,string)": {
+          "notice": "See {IERC1155LazyClaim-updateTokenURIParams}."
+        },
+        "withdraw(address,uint256)": {
+          "notice": "See {ILazyPayableClaim-withdraw}."
+        }
+      },
+      "notice": "Lazy claim with optional whitelist ERC1155 tokens",
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "contracts/manifold/lazyclaim/ERC1155LazyPayableClaim.sol": "ERC1155LazyPayableClaim"
+    },
+    "evmVersion": "london",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 1000
+    },
+    "remappings": []
+  },
+  "sources": {
+    "@manifoldxyz/creator-core-solidity/contracts/core/CreatorCore.sol": {
+      "keccak256": "0x6e8b20c32d6122ed1d23af683260ea242f1197dc95b063b63ccfac5b90e65f31",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://bffa862c93d614e9d5727ff595cb8595dbb9eae43bfdf06f65c7331aec09c268",
+        "dweb:/ipfs/QmUsPC55S2vdfQWL3HQTYDz66yRFhdbPGCjr1NYyxBT83P"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/core/ICreatorCore.sol": {
+      "keccak256": "0x6bdcb757953594d3a259f1d68ec3d208ca42dba02115f08a6e32e2936ccb0349",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://dd1853dabcd57eb9b735b3991cf59259cd28cdeca1353495b5c59dc0db2d85df",
+        "dweb:/ipfs/QmfJLFZ7RoMvdR7kJLR7QmqreS1x5VNJSa7xvjVsC4mXte"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/core/IERC1155CreatorCore.sol": {
+      "keccak256": "0xc91d0050b622fbb41b7516c6a8c75ab6236e6a52feab681d36fb75b8b49fc8c0",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://f045081bb40c91837c076530bb07b9f8b7fa77cbd1191748a12920f01f1678f8",
+        "dweb:/ipfs/QmP5kx53wBz2eUqZV26ttYJmsHP7R9n3rF6dAbTjVPh5gL"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/extensions/ICreatorExtensionRoyalties.sol": {
+      "keccak256": "0xf61dcf7e6bc3e49e629630ad28377f079a31b154ecd0e604d1c0a51ae2a057f2",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://2fda5e6d49a47fbe347ed9198c1fff5555bd687a3a73d2a9f45d5c3a2d053e40",
+        "dweb:/ipfs/QmdrLJ3rscxvpMTjdRp1FyhPtYDTDL1CCQyhFeLFuFkFXH"
+      ]
+    },
+    "@manifoldxyz/creator-core-solidity/contracts/extensions/ICreatorExtensionTokenURI.sol": {
+      "keccak256": "0x6c8ca804ee7dea9d78f0dacdd9233b1b75ca2b2fa517f52f0fdf6beb34780a51",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://4a04a6f0cce2bbdb022a8125e147519c7fbaa89692c8f0cfee69a67a2956316f",
+        "dweb:/ipfs/QmdUxwBEnFshm1j5FEcJctC7DbFWUznis2LaPcKR7FEZX7"
+      ]
+    },
+    "@manifoldxyz/libraries-solidity/contracts/access/AdminControl.sol": {
+      "keccak256": "0xaed5e7784e33745ab1b16f1d87b22084a8b25d531c1dcb8dc41fc2a89e2617da",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://44837a9cc639062b2d7424a10e9d579b8d3a9bc1cefede2cfbb917bee8f452ae",
+        "dweb:/ipfs/QmburkqmRDZYWjKPRUynhdfkAfP5QDKcXH4WCbH1JC8UDq"
+      ]
+    },
+    "@manifoldxyz/libraries-solidity/contracts/access/IAdminControl.sol": {
+      "keccak256": "0x7cc2e4e7d9052532f445e62ec1fa2f05cc0f5d1d8ee1fea913b43a132277bf2f",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://266618317d0654fe209b5450b8b5afa3a4a8d41294a2b37ddbae540099859887",
+        "dweb:/ipfs/QmYksDqoxhachoqZquXGtjfiuAWJ1rxAKLtUYPL3YboBkE"
+      ]
+    },
+    "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol": {
+      "keccak256": "0x611aa3f23e59cfdd1863c536776407b3e33d695152a266fa7cfb34440a29a8a3",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://9b4b2110b7f2b3eb32951bc08046fa90feccffa594e1176cb91cdfb0e94726b4",
+        "dweb:/ipfs/QmSxLwYjicf9zWFuieRc8WQwE4FisA1Um5jp1iSa731TGt"
+      ]
+    },
+    "@openzeppelin/contracts/access/Ownable.sol": {
+      "keccak256": "0xa94b34880e3c1b0b931662cb1c09e5dfa6662f31cba80e07c5ee71cd135c9673",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://40fb1b5102468f783961d0af743f91b9980cf66b50d1d12009f6bb1869cea4d2",
+        "dweb:/ipfs/QmYqEbJML4jB1GHbzD4cUZDtJg5wVwNm3vDJq1GbyDus8y"
+      ]
+    },
+    "@openzeppelin/contracts/security/ReentrancyGuard.sol": {
+      "keccak256": "0x0e9621f60b2faabe65549f7ed0f24e8853a45c1b7990d47e8160e523683f3935",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://287a2f8d5814dd0f05f22b740f18ca8321acc21c9bd03a6cb2203ea626e2f3f2",
+        "dweb:/ipfs/QmZRQv9iuwU817VuqkA2WweiaibKii69x9QxYBBEfbNEud"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol": {
+      "keccak256": "0x9750c6b834f7b43000631af5cc30001c5f547b3ceb3635488f140f60e897ea6b",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://5a7d5b1ef5d8d5889ad2ed89d8619c09383b80b72ab226e0fe7bde1636481e34",
+        "dweb:/ipfs/QmebXWgtEfumQGBdVeM6c71McLixYXQP5Bk6kKXuoY4Bmr"
+      ]
+    },
+    "@openzeppelin/contracts/utils/Context.sol": {
+      "keccak256": "0xe2e337e6dde9ef6b680e07338c493ebea1b5fd09b43424112868e9cc1706bca7",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6df0ddf21ce9f58271bdfaa85cde98b200ef242a05a3f85c2bc10a8294800a92",
+        "dweb:/ipfs/QmRK2Y5Yc6BK7tGKkgsgn3aJEQGi5aakeSPZvS65PV8Xp3"
+      ]
+    },
+    "@openzeppelin/contracts/utils/Strings.sol": {
+      "keccak256": "0xaf159a8b1923ad2a26d516089bceca9bdeaeacd04be50983ea00ba63070f08a3",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6f2cf1c531122bc7ca96b8c8db6a60deae60441e5223065e792553d4849b5638",
+        "dweb:/ipfs/QmPBdJmBBABMDCfyDjCbdxgiqRavgiSL88SYPGibgbPas9"
+      ]
+    },
+    "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol": {
+      "keccak256": "0x596ed72a251d391b814a4aa19d7acb02ebdcc92ba27d3fff74a6f0c158b12ab7",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://d5f49013d50b1011c842f76e96f3c3f146ca7cb15084c8805575e0e0e1a5c700",
+        "dweb:/ipfs/QmQ3n5qiuioUA74heD6ZddNkYg1kYihjQBNcy9zgwYXKgM"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+      "keccak256": "0xd10975de010d89fd1c78dc5e8a9a7e7f496198085c151648f20cba166b32582b",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://fb0048dee081f6fffa5f74afc3fb328483c2a30504e94a0ddd2a5114d731ec4d",
+        "dweb:/ipfs/QmZptt1nmYoA5SgjwnSgWqgUSDgm4q52Yos3xhnMv3MV43"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol": {
+      "keccak256": "0xc65c83c1039508fa7a42a09a3c6a32babd1c438ba4dbb23581255e784b5d5eed",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://a1b3b38db0f76429db899909025e534c366415e9ea8b5ddc4c8901e6a7fc1461",
+        "dweb:/ipfs/QmYv1KxyHjLEky9JWNSsSfpGJbiCxFyzVFgTwQKpiqYGUg"
+      ]
+    },
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+      "keccak256": "0x447a5f3ddc18419d41ff92b3773fb86471b1db25773e07f877f548918a185bf1",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://be161e54f24e5c6fae81a12db1a8ae87bc5ae1b0ddc805d82a1440a68455088f",
+        "dweb:/ipfs/QmP7C3CHdY9urF4dEMb9wmsp1wMxHF6nhA2yQE5SKiPAdy"
+      ]
+    },
+    "@openzeppelin/contracts/utils/structs/EnumerableSet.sol": {
+      "keccak256": "0x5050943b32b6a8f282573d166b2e9d87ab7eb4dbba4ab6acf36ecb54fe6995e4",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://d4831d777a29ebdf9f2caecd70e74b97bff1b70e53622fd0a02aed01e21c8271",
+        "dweb:/ipfs/QmUqurVVnCc7XkMxb2k23TVQUtuhHZduJ3hTZarTJrqU24"
+      ]
+    },
+    "contracts/libraries/delegation-registry/IDelegationRegistry.sol": {
+      "keccak256": "0xcd05af87cd4565299ff4cc928f6fd6a83f439eee2669c0013998de108db56ae7",
+      "license": "CC0-1.0",
+      "urls": [
+        "bzz-raw://b4e42f2b302ba8aabea827e1da186e59b68d688ba9ff014a2bcd24e8e36fa03a",
+        "dweb:/ipfs/QmSgoWckjVR5iXagWPy2uZ8chMwcLTVUzCG17AmmJ1JJGD"
+      ]
+    },
+    "contracts/libraries/manifold-membership/IManifoldMembership.sol": {
+      "keccak256": "0x7241904df8db1251bd48792a766c332e0cab42d3c92890c9a2140da30f081bfd",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://7ac807da7fd1b532b5c4048204faf339e08aaacc902bdf2e96c8d358d23ef197",
+        "dweb:/ipfs/QmZGDgwCnHeeBXmHxBZnD9ewdZHvt5e9ngwfuqBFz2HV7r"
+      ]
+    },
+    "contracts/manifold/lazyclaim/ERC1155LazyPayableClaim.sol": {
+      "keccak256": "0x5e11523c5064c3f37612e94d7f558df9fd0d0db6f9c05f5b5f7e1e9fd30feacc",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://a1f259d2eb9a5d7e88fe6e6aca74d5c5ad85f7599ae7909246052d2d462100f7",
+        "dweb:/ipfs/QmQhnYyzRvpWfF8uXgtCTpyKNzN4J4QcoYe4CSLsXtMfLN"
+      ]
+    },
+    "contracts/manifold/lazyclaim/IERC1155LazyPayableClaim.sol": {
+      "keccak256": "0x7301592f1a92464d85a60cf3f36131a988ea8c0fb41553971bff3d79c46467c3",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://9cd4201475de1f8f7570436779d6a4fda7015068a27ee4114d2875df42e6d80a",
+        "dweb:/ipfs/Qmbo2YjaotASqYAn8k1ZbsMMqx8frVYc3Pc9wyvAzNdCrJ"
+      ]
+    },
+    "contracts/manifold/lazyclaim/IERC721LazyPayableClaim.sol": {
+      "keccak256": "0xb4153ef5d1ccea27f7b3baf6c3e4b6587e021058e8564dfd23264de50dc8c51d",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6cf1134e1dc1eae951f82fc8c48db8a6cf72242b0e7066e1df3897e41603695b",
+        "dweb:/ipfs/QmRDTNaUQRRTERzGoxUAWPqbPSdjCt3Gad521TNoUxDhd7"
+      ]
+    },
+    "contracts/manifold/lazyclaim/ILazyPayableClaim.sol": {
+      "keccak256": "0x85c0200b1709cf7dba64ae9f2dc543b53ae9241b569bef5e919c60f95ea6c307",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://1d5d9d26332ad03801c867beb77719f74d0bc80f31599358f20c071ec041b840",
+        "dweb:/ipfs/QmWDnQv27Lp2AMhPeroEwpsnXDY6dFprKdbUTKWA9dwq9w"
+      ]
+    },
+    "contracts/manifold/lazyclaim/LazyPayableClaim.sol": {
+      "keccak256": "0xe18c0ef9129cb8af80a5db41c6d2b05ed8d049e8af50d28b8582db09d4cd4ddf",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://6ea89f7f35709b5832c900fdbe6f49a56453dc89a5887981997dc121e1df79b6",
+        "dweb:/ipfs/QmTMLoQqTi6MkbG22bf1E35FVsGHeourjDvptJfiFnw2sx"
+      ]
+    }
+  },
+  "version": 1
+}

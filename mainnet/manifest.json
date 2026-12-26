@@ -1,0 +1,124 @@
+{
+  "chainId": 1,
+  "block": 26710761,
+  "blockHash": "0x3812bde5c39a51b315922f914cc4cc074c019760d4ea38b25a76b007b9a8e68b",
+  "timestamp": 1798242647,
+  "contracts": {
+    "proxy": {
+      "address": "0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb",
+      "target": "contracts/MemeLab.sol:MemeLab",
+      "transaction": "0x0fc7c4e74a6f094310e75c8789e5081858a5db816a1e24415c2d9972222ff0ed",
+      "deployedAt": 16303531,
+      "constructorArguments": "0x",
+      "match": "exact_match",
+      "creationHash": "0x404318a3226633d0d540397da96fd5e618cc2402133f5a8122654b5405956be5",
+      "runtimeHash": "0xd29e348f9da8bca4cc883a67f09921e8bb9fea7718f84d8074801a33a65d6044"
+    },
+    "core": {
+      "address": "0x6bf5ed59dE0E19999d264746843FF931c0133090",
+      "target": "contracts/ERC1155CreatorImplementation.sol:ERC1155CreatorImplementation",
+      "transaction": "0x65e941d3be218c3483d52c62f1eaed87f0fa37ed97e8eb1c8e933b878c5cf9f1",
+      "deployedAt": 16084508,
+      "constructorArguments": "0x",
+      "match": "exact_match",
+      "creationHash": "0x01c62e7873efd6e8fa1d237631a984174da9ac17c65bd2f6fce4ced2784dde75",
+      "runtimeHash": "0xd03d520d73c28735d9e1f8757514d9c63bf978d8013106adead365301cab9e16"
+    },
+    "claim-44e9": {
+      "address": "0x44e94034AFcE2Dd3CD5Eb62528f239686Fc8f162",
+      "target": "contracts/manifold/lazyclaim/ERC1155LazyPayableClaim.sol:ERC1155LazyPayableClaim",
+      "transaction": "0xc05a74ede648fe74f4c5bd1d9c38fce5e89698b8f3daecdb1825cea825080f05",
+      "deployedAt": 15935058,
+      "constructorArguments": "0x00000000000000000000000000000000000076a84fef008cdabe6409d2fe638b",
+      "match": "match",
+      "creationHash": "0x430a88039b4c7bff51067e0654c23a33bc871d66fa2b08ad972f35dc361289f2",
+      "runtimeHash": "0x20ea2ebb099a4dea8793246195664af921b2745e250a5c05a8359c9d5d2fcc31"
+    },
+    "burn-fa1b": {
+      "address": "0xfa1B15dF09c2944a91A2F9F10A6133090d4119BD",
+      "target": "contracts/manifold/burnredeem/ERC1155BurnRedeem.sol:ERC1155BurnRedeem",
+      "transaction": "0xfdc9950d5902e4d19587c79df3bd985f263cbc226bc3b3b6da8876a7caa1492f",
+      "deployedAt": 16643752,
+      "constructorArguments": "0x",
+      "match": "match",
+      "creationHash": "0x246321bc03019b7a5a35b59379e249ccb6ea72e83dd67a4b6edd227f446e79d9",
+      "runtimeHash": "0x12f12a71eb1106a339c9899a7a3e7051895bab0bd650726c2bfe2573cb276f09"
+    },
+    "claim-e7d3": {
+      "address": "0xE7d3982E214F9DFD53d23a7f72851a7044072250",
+      "target": "contracts/manifold/lazyclaim/ERC1155LazyPayableClaim.sol:ERC1155LazyPayableClaim",
+      "transaction": "0x9bf8e3137a9c162744486953261a607dc5d23ad7e5df5bd21cafea8b98b10941",
+      "deployedAt": 16689268,
+      "constructorArguments": "0x00000000000000000000000000000000000076a84fef008cdabe6409d2fe638b",
+      "match": "exact_match",
+      "creationHash": "0x155d6327eba3b5c0ad6db948dfec9449bee1df693edd908b9e322be411c70021",
+      "runtimeHash": "0x3b640980491a0664110538d0562fa7e46ffadb2aed7b8f2aa5520d7b025a77c2"
+    },
+    "burn-de65": {
+      "address": "0xde659726CfD166aCa4867994d396EFeF386EAD68",
+      "target": "contracts/manifold/burnredeem/ERC1155BurnRedeem.sol:ERC1155BurnRedeem",
+      "transaction": "0x0c43341fece50bb3e5faf3064660b56bb1093e0ed93192dc4082bbe85fcbe5bc",
+      "deployedAt": 17023675,
+      "constructorArguments": "0x",
+      "match": "match",
+      "creationHash": "0x334413c15f17b6a30e468f1cf7be49321c34110f4a1eb4bf79552077c9785f6f",
+      "runtimeHash": "0x92157dd4c226d1e96e70948df743b879b98b1c91c86d505d07bbdae1ee8a4e31"
+    },
+    "claim-db8d": {
+      "address": "0xDb8d79C775452a3929b86ac5DEaB3e9d38e1c006",
+      "target": "contracts/manifold/lazyclaim/ERC1155LazyPayableClaim.sol:ERC1155LazyPayableClaim",
+      "transaction": "0x30354daca034fa529ac5a96374b9e6f224fff4a2c509ae19121bbd57c515416e",
+      "deployedAt": 16985239,
+      "constructorArguments": "0x00000000000000000000000000000000000076a84fef008cdabe6409d2fe638b",
+      "match": "exact_match",
+      "creationHash": "0x65a4ad268bf462f9801e0b5a539da6e5d7a8dc1fd603541f45aaf14a430c0295",
+      "runtimeHash": "0x2fce19c88f376db1c6f62726ae20e0965696c4ea1de7c50c2894c94fa42b02e0"
+    },
+    "burn-fc29": {
+      "address": "0xFc29813Beeb3c7395C7A5f8dfC3352491D5ea0E2",
+      "target": "contracts/burnredeem/ERC1155BurnRedeem.sol:ERC1155BurnRedeem",
+      "transaction": "0xce59cdc9b055e1b5664cec8fa0e14e1a9a35c549ce0853aa15a2b62c8344d3a9",
+      "deployedAt": 17801181,
+      "constructorArguments": "0x000000000000000000000000a8863bf1c8933f649e7b03eb72109e5e187505ea",
+      "match": "match",
+      "creationHash": "0xec8228de9c7dc76996d92ad7dbb41c4f75ca06c5b3d1581902d9e60b79c144da",
+      "runtimeHash": "0x47e40f4adb64c130971cfe6d63254340523fc72c929d9b4f04667190ec15a5c1",
+      "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "salt": "0x455243313135354275726e52656465656d455243313135354275726e52656465"
+    },
+    "claim-26bb": {
+      "address": "0x26BBEA7803DcAc346D5F5f135b57Cf2c752A02bE",
+      "target": "contracts/lazyclaim/ERC1155LazyPayableClaim.sol:ERC1155LazyPayableClaim",
+      "transaction": "0x68f9c419448ce4f5d1bf67f30d95b89b41c800cdbb8f8349ebee967d881bde5f",
+      "deployedAt": 19159652,
+      "constructorArguments": "0x000000000000000000000000a8863bf1c8933f649e7b03eb72109e5e187505ea00000000000000000000000000000000000076a84fef008cdabe6409d2fe638b00000000000000000000000000000000000000447e69651d841bd8d104bed493",
+      "match": "exact_match",
+      "creationHash": "0xd8bfcc79e637156e8988ef3537f37496b49bd0f2d1b2cb0501c4ea78cc4b41c0",
+      "runtimeHash": "0x3034e6a10a999c2a34a8f66c9df664cf37a6f7297b63ffa750e63c2fb5fdaabc",
+      "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "salt": "0x455243313135354c617a7950617961626c65436c61696d455243313135354c61"
+    },
+    "library-f56d": {
+      "address": "0xF56dfC2F506f3fBE85d33FD70653d7bAC0907d56",
+      "target": "contracts/manifold/burnredeem/BurnRedeemLib.sol:BurnRedeemLib",
+      "transaction": "0x535d5eba68890d9df340aab9d8857c2209d770efa2807b22c01f8089c42b004d",
+      "deployedAt": 17023662,
+      "constructorArguments": "0x",
+      "match": "exact_match",
+      "creationHash": "0x0acb79bafa06b5ea748609a4b2f5b9f1aa0d59240ffbaecde263511c942e5214",
+      "runtimeHash": "0xf6638de1acc6d17027f73d40503d7ef1efc7b2743ba4bddc9db1958c33bf26ab"
+    },
+    "library-70b4": {
+      "address": "0x70b4070953cDf0cf33D69322495df78A83B734E9",
+      "target": "contracts/burnredeem/BurnRedeemLib.sol:BurnRedeemLib",
+      "transaction": "0x12ebb5cb38b8d0e1d0a768c82bb9d40ca27a6bd2f0a015404a6f90e34eb5d071",
+      "deployedAt": 17794282,
+      "constructorArguments": "0x",
+      "match": "match",
+      "creationHash": "0x67114b0f72f6d6d14113dc7b6aae2cf4b7ba15c068361f125b66f6a3fdc1ac9c",
+      "runtimeHash": "0x71cba383d3895d4d6be33d0a22eed4a6c43aae187019b631be56b1363161e8a7",
+      "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "salt": "0x4275726e52656465656d4c69624275726e52656465656d4c69624275726e5265"
+    }
+  }
+}
