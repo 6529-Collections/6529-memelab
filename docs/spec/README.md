@@ -31,6 +31,7 @@ Run `python tools/reference.py` to check the mapping.
 | ED-8 | A stored URI takes its prefix. Clearing it restores the base URI plus the decimal ID. | `testMetadataPriority` |
 | ED-9 | For a single receiver, the royalty equals the sale value times the rate in basis points divided by 10,000, rounded down when the product fits. | `testFuzzRoyaltyRounding` |
 | ED-10 | Configured rates must sum to less than 10,000. The split reads return all recipients. The single receiver read reverts on a split. | `testSplitRoyaltiesAndLimit` |
+| ED-11 | Two recipients sharing a quantity and URI receive the same new ID. | `testOneQuantityAndOneURIForTwoRecipients` |
 | INV-1 | Within the modeled accounts, each balance matches the ledger. Outstanding supply plus burns equals issuance. | `invariant_balancesAndSupply` |
 | INV-2 | Replaying single and batch transfers from issuance through burn reproduces balances and supplies. | `testFuzzReplay` |
 
@@ -44,11 +45,14 @@ Run `python tools/reference.py` to check the mapping.
 | EXT-4 | Token royalties override extension settings. Removing that override restores the extension rate when configured. | `testRoyaltyPrecedence` |
 | EXT-5 | A rejected permission check rolls back ID allocation. | `testPermissionDenialRollsBackAllocation` |
 | EXT-6 | A transfer hook can deny movement. A successful burn calls the originating extension when it supports the callback. | `testTransferApprovalAndPostBurn` |
+| EXT-7 | An empty royalty response from the extension leaves the configured extension rate in effect. | `testEmptyRoyaltyResponseUsesConfiguredRate` |
 
 ## Paid claims and redemption
 
-These examples use fresh state with [claim-26bb](../../abi/claim-26bb.json)
-and [burn-fc29](../../abi/burn-fc29.json). Their parameters are local test inputs.
+CL-1 through CL-6 and INV-3 use [claim-26bb](../../abi/claim-26bb.json).
+The [three earlier claims](../../test/LegacyClaims.t.sol) use their original
+parameter layouts. Both redemption cases run against all three
+[burn deployments](../reference.md#deployments). All cases start with fresh state.
 
 | Rule | Behavior | Test |
 | --- | --- | --- |
@@ -58,6 +62,8 @@ and [burn-fc29](../../abi/burn-fc29.json). Their parameters are local test input
 | CL-4 | A claim with a finite end accepts mints at both boundary timestamps. | `testWindowIncludesBothEndpoints` |
 | CL-5 | An admin airdrop can increase a finite maximum to the new total. The next paid mint still observes the maximum. | `testBatchAndAdminAirdrop` |
 | CL-6 | An allowlist leaf binds the address and mint index. An index can be consumed once per claim. | `testAllowlistIndexAndProof` |
+| CL-7 | Claim-44e9 allocates the ID at first mint. Sales start after the configured start time and the receiver gets the full price. | `testFirstClaimForwardsFullPrice` |
+| CL-8 | Claim-e7d3 and claim-db8d allocate the ID at setup, retain the fee and enforce the wallet cap. | `testE7d3ClaimKeepsFee`, `testDb8dClaimKeepsFee` |
 | INV-3 | Paid units plus gifts equal outstanding units without burns. The claim retains fees and excess native payment in the modeled flow. | `invariant_paymentsAndDistribution` |
 | BR-1 | The single redemption call limits fills to remaining supply, burns the corresponding inputs, issues the outputs and refunds excess payment. | `testBurnRedeemLimitedFillAndRefund` |
 | BR-2 | Underpayment or missing burn approval prevents settlement. | `testRedemptionRequiresPaymentAndApproval` |

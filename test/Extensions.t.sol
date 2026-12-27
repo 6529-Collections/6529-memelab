@@ -38,6 +38,20 @@ contract Hooks {
     }
 }
 
+contract EmptyRoyalties {
+    function supportsInterface(bytes4 id) external pure returns (bool) {
+        return id == 0x01ffc9a7 || id == this.getRoyalties.selector;
+    }
+
+    function getRoyalties(address, uint256)
+        external
+        pure
+        returns (address[] memory, uint256[] memory)
+    {
+        return (new address[](0), new uint256[](0));
+    }
+}
+
 contract RejectingReceiver {
     function onERC1155Received(address, address, uint256, uint256, bytes calldata)
         external
@@ -148,6 +162,17 @@ contract ExtensionTest is Fixture {
         assertEq(lab.getFeeRecipients(1), wallets(BOB));
     }
 
+    function testEmptyRoyaltyResponseUsesConfiguredRate() public {
+        address empty = address(new EmptyRoyalties());
+        lab.registerExtension(empty, "");
+        lab.setRoyaltiesExtension(empty, wallets(BOB), one(200));
+        vm.prank(empty);
+        lab.mintExtensionNew(wallets(ALICE), one(1), new string[](0));
+        (address receiver, uint256 amount) = lab.royaltyInfo(1, 10000);
+        assertEq(receiver, BOB);
+        assertEq(amount, 200);
+    }
+
     function testPermissionDenialRollsBackAllocation() public {
         vm.expectRevert("Invalid address");
         lab.setMintPermissions(extension, ALICE);
@@ -159,6 +184,11 @@ contract ExtensionTest is Fixture {
         lab.mintExtensionNew(wallets(ALICE), one(4), new string[](0));
         lab.setMintPermissions(extension, address(0));
         assertEq(issue(), 1);
+        lab.setMintPermissions(extension, address(permissions));
+        vm.prank(extension);
+        vm.expectRevert("Permission denied");
+        lab.mintExtensionExisting(wallets(ALICE), one(1), one(2));
+        assertEq(lab.totalSupply(1), 4);
     }
 
     function testTransferApprovalAndPostBurn() public {

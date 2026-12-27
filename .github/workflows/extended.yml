@@ -30,3 +30,32 @@ jobs:
         with:
           version: v1.7.1
       - run: FOUNDRY_PROFILE=fork forge test --fork-url https://eth.drpc.org --fork-block-number 26710761
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@908c540300062bd5a7e473851cdb4282204cee09
+        with:
+          version: v1.7.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Repeat the mutation campaign against the baseline
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ethereum/solc-bin/gh-pages/linux-amd64/solc-linux-amd64-v0.8.17+commit.8df45f5f -o "$RUNNER_TEMP/solc"
+          echo "99f2070b776e9714f1f76c43c229cf99b8978a92938ee8d2364c6de11c1a03d4  $RUNNER_TEMP/solc" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/solc"
+          python tools/campaign.py --solc "$RUNNER_TEMP/solc"
+      - name: Check transfers and burns with symbolic inputs
+        run: |
+          python -m pip install "halmos==0.3.3"
+          python tools/symbolic.py
+      - name: Check the ledger on an independent EVM
+        run: |
+          python -m venv "$RUNNER_TEMP/ledger"
+          "$RUNNER_TEMP/ledger/bin/python" -m pip install "eth-tester[py-evm]==0.13.0b1" "py-evm==0.12.1b1"
+          "$RUNNER_TEMP/ledger/bin/python" tools/second_model.py --seed 6529 --steps 512

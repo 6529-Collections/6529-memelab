@@ -11,9 +11,9 @@ flowchart LR
     Wallet -->|transfer or read| Proxy[MemeLab proxy]
     Wallet -->|mint| Claim[Claim extension]
     Wallet -->|redeem| Burn[Burn extension]
-    Claim -->|mintExtensionExisting| Proxy
+    Claim -->|new or existing ID| Proxy
     Burn -->|burn and mint| Proxy
-    Burn -->|delegatecall| Library[BurnRedeemLib]
+    Burn -->|linked versions| Library[BurnRedeemLib]
     Proxy -->|delegatecall| Core[ERC1155CreatorImplementation]
 ```
 
@@ -32,6 +32,8 @@ adds per-ID supply accounting to OpenZeppelin's balance updates.
 
 ## From a claim to an edition
 
+[Claim-26bb](../test/Claim.t.sol) reserves the ID before a collector pays.
+
 1. A creator admin initializes an instance on a registered extension.
 2. The extension asks the collection to mint a new ID with zero units. It records
    the link between the instance and the returned token ID.
@@ -41,8 +43,12 @@ adds per-ID supply accounting to OpenZeppelin's balance updates.
    The claim's cumulative issued count and the collection's current supply answer
    different questions.
 
-The [claim test](../test/Claim.t.sol) uses native payment. The
-[redemption test](../test/Burn.t.sol) exchanges two units of one ID for three of
+The [earlier claims](../test/LegacyClaims.t.sol) differ. Claim-44e9 allocates
+its ID on the first mint. It requires the timestamp to be **after** the start
+and forwards the full price. Claim-e7d3 and claim-db8d allocate the ID
+during initialization and retain a mint fee.
+
+The [redemption test](../test/Burn.t.sol) exchanges two units of one ID for three of
 another. Those ratios come from the test's chosen parameters.
 
 ## Authority and metadata

@@ -1,0 +1,498 @@
+{
+  "ERC1155CreatorImplementation:198:23 > to >=": {
+    "sha256": "43af1856fc900320edfc999d5b898278b84cd054d678df53a7be498bb2e55829",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:201:33 <= to <": {
+    "sha256": "6a3e2ddba356d6c3ddba7c397a540c008a157c1385ca9db8b756019d12276872",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()"
+    ]
+  },
+  "ERC1155CreatorImplementation:201:38 && to ||": {
+    "sha256": "d55acd54a91fb158c2daaff6fc0dcff9763c382e579807999fb0e9ac2b72ca39",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()"
+    ]
+  },
+  "ERC1155CreatorImplementation:201:57 == to !=": {
+    "sha256": "e5b8a2547689c8f8f8f31a9d740ab26c5fd9b8bc5fd0a52ff38f30c1f5abb0fe",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()"
+    ]
+  },
+  "ERC1155CreatorImplementation:201:62 || to &&": {
+    "sha256": "0b7ba74017ef1317a76e87ea8af49c7a71bfdfbc59d060759a6a4e0a6cfaf5a4",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()"
+    ]
+  },
+  "ERC1155CreatorImplementation:201:75 == to !=": {
+    "sha256": "77a90f1a79513deedaf0b994ca7be0bc12f23685b873b2257afff94f273c6d5b",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:205:33 == to !=": {
+    "sha256": "2bc0c828a4d9fa89d784fd7f6dd42c4e6568419b2a888381fa4a0ffe678d1194",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testAdminLifecycle()",
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Collection.t.sol:CollectionTest:testOwnershipPreservesExplicitAdmins()",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()",
+      "test/Extensions.t.sol:ExtensionTest:testSeparateOrigins()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:205:38 || to &&": {
+    "sha256": "44df6979bb7c71676dbdb5639d9e380ee0f456e3db9e89d4277fe038edadc074",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testAdminLifecycle()",
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Collection.t.sol:CollectionTest:testOwnershipPreservesExplicitAdmins()",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()",
+      "test/Extensions.t.sol:ExtensionTest:testSeparateOrigins()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:205:56 == to !=": {
+    "sha256": "36ad2e9f428f8ff46ffce2cdf2c220abb703d50970c6d8ecb74441ef4f037ec6",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()"
+    ]
+  },
+  "ERC1155CreatorImplementation:217:23 != to ==": {
+    "sha256": "a47be05a48b96f5b9a5a5aa24fa346f86262f33743b4e4d80d799830601874f5",
+    "failures": [
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()"
+    ]
+  },
+  "ERC1155CreatorImplementation:221:23 == to !=": {
+    "sha256": "17fe110d61da372846557ecd4eb75d78e891706f92566318655a8fddfb6c26ff",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()"
+    ]
+  },
+  "ERC1155CreatorImplementation:221:28 && to ||": {
+    "sha256": "6e4b9efc118e6fe9183df9c312bf75484fabe82520fbd7933821a9486785232e",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:221:47 == to !=": {
+    "sha256": "bfb7006ede488d48210fcf2737dfb0711b31a020e7a7a9dea274dc4fb7f6d6e9",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:224:30 > to >=": {
+    "sha256": "dfa688947fff4fa2bdfa94d73bf8457570ff2ed8a960877ce8f924b6fa81e627",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:226:32 == to !=": {
+    "sha256": "a0c50b6e34b614bedaa34e23dca640c055482ffbb3cd96bce91cd00733991e31",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()"
+    ]
+  },
+  "ERC1155CreatorImplementation:244:19 < to <=": {
+    "sha256": "934bd9e09adbcd94b8f3f9e7274e50baee3e056f04107af22cc3f389070a65ec",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testAdminLifecycle()",
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Collection.t.sol:CollectionTest:testOwnershipPreservesExplicitAdmins()",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()",
+      "test/Extensions.t.sol:ExtensionTest:testSeparateOrigins()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:244:33 && to ||": {
+    "sha256": "a116570e5128f2839c68cb4c3d86d5460fc91bfc46fa53bc90dd4d85eda2437d",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testAdminLifecycle()",
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Collection.t.sol:CollectionTest:testOwnershipPreservesExplicitAdmins()",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()",
+      "test/Extensions.t.sol:ExtensionTest:testSeparateOrigins()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:244:58 > to >=": {
+    "sha256": "f0289efb09c5a7b53baf16ad249b28946606ed11cb4016ae3687ef5b61f3dc67",
+    "failures": []
+  },
+  "ERC1155CreatorImplementation:255:23 != to ==": {
+    "sha256": "3a6575284cfe04b8957e7402e5cb33db52de8d0f677b68ae24a30e48b129d9ac",
+    "failures": [
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()"
+    ]
+  },
+  "ERC1155CreatorImplementation:259:23 == to !=": {
+    "sha256": "4a7035a88ccd837c1a80e5ee608d2ccc26214c17f934d84599f9958737d1096e",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()"
+    ]
+  },
+  "ERC1155CreatorImplementation:259:28 && to ||": {
+    "sha256": "afa53fd11ae2d03b9b0e798c04fb851a9ed0fdd3e8c0c947a7c581a5963a6cae",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:259:47 == to !=": {
+    "sha256": "affac87696e5caacd8a59c55a7f8f529a16b8ee44fc5f6e04e4da9078558dee7",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()"
+    ]
+  },
+  "ERC1155CreatorImplementation:259:52 && to ||": {
+    "sha256": "87366dcaeeeb072edf759453881c326f208db08c9f0ec064944ef90745fd9297",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:259:70 == to !=": {
+    "sha256": "dac60393a6f7bbcb745f91baceca9c8738875ee4e6c558e594502600fdc1a13e",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()"
+    ]
+  },
+  "ERC1155CreatorImplementation:262:30 == to !=": {
+    "sha256": "bb11cc4ae16f1e2460bbbfe926cf5d7d03c1bcce34e97bab52746ce572355283",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:262:35 && to ||": {
+    "sha256": "b33377be8f686cf09830e5169c606ff3124908b05207ead25a8fedae88c566df",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:262:54 == to !=": {
+    "sha256": "aa23e9b545e6da7a1b7770d06d06cef2bb121faaac5ac14329e553c3972a47d9",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()"
+    ]
+  },
+  "ERC1155CreatorImplementation:265:36 == to !=": {
+    "sha256": "ae05be5e505e91ba4d959c00d3e0cb78c9969a19a82b494d9b9931b8b1f90357",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:265:41 && to ||": {
+    "sha256": "a411c27d01c5b3ab18c80bae7f9adc680f357227cd22af3c563a34c6393a8f98",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:265:59 == to !=": {
+    "sha256": "b0f9746179d7f6c1ddb2b06b92d5d78e5c01c6d85a0636774715fabb5a88fc1b",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:271:36 == to !=": {
+    "sha256": "afb5bfb1f367e200ad7ba1f1da69bb3523be3a0c47b7adfdf9553688dca3567e",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:271:41 && to ||": {
+    "sha256": "c4de7177a8d5c040efb016f0a2e29a462b1b6d5ec79c41c0f0d652320a75f9f2",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()"
+    ]
+  },
+  "ERC1155CreatorImplementation:271:54 == to !=": {
+    "sha256": "be6fc8546df61e41161704a33719672c0c72bbe55f1bc2956c7fa7eb62dd222d",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:277:30 == to !=": {
+    "sha256": "1056e031ac83fe8d1fc3bc21f5cef9ecfeafc32843fba6ae61c2fdf89ec53c91",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()"
+    ]
+  },
+  "ERC1155CreatorImplementation:277:49 && to ||": {
+    "sha256": "2ab3ebcb0cf6ffac6d06aae26fe8f7e24b40357c125cf7ce55eea5cad32fbc6d",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()"
+    ]
+  },
+  "ERC1155CreatorImplementation:277:62 == to !=": {
+    "sha256": "1b8dc41a6c87fc5b996b02cad4d7bcf43005c530ff1a6f1e1928302c241ad2ac",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBadMintShapesAndIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()"
+    ]
+  },
+  "ERC1155CreatorImplementation:300:33 == to !=": {
+    "sha256": "34765cdb400ff54a7dcbec15433181a42d025c693ccce7464e40be79a85db904",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Extensions.t.sol:ExtensionTest:testSeparateOrigins()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:301:29 == to !=": {
+    "sha256": "ca3db19743b4cff0852a1a4025a7a349d1980c6963feb964d7cbb436c719b104",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()"
+    ]
+  },
+  "ERC1155CreatorImplementation:384:26 += to -=": {
+    "sha256": "b1223d7bb853ac66c070f5588e9de38afa16b70bc5515e50143bc7d6963456cd",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testAdminLifecycle()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Collection.t.sol:CollectionTest:testFuzzMultipleRecipients(uint96,uint96)",
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()",
+      "test/Collection.t.sol:CollectionTest:testOwnershipPreservesExplicitAdmins()",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testPermissionDenialRollsBackAllocation()",
+      "test/Extensions.t.sol:ExtensionTest:testReceiverRefusalsAreAtomic()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()",
+      "test/Extensions.t.sol:ExtensionTest:testSeparateOrigins()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:393:34 += to -=": {
+    "sha256": "3b9839842418a6dbf67246fcec09583225ba4ba5844ceb2971fe9558b60b6414",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchFailureRollsBackEarlierIds()",
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "ERC1155CreatorImplementation:403:26 -= to +=": {
+    "sha256": "39e9794c47a39e6cf288b3d575a43da6f4297108eaddc81c590c60135abe9d03",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzOperatorApprovalAndRevocation(uint112,uint112)",
+      "test/Collection.t.sol:CollectionTest:testMintAndBurnToZeroThenReissue()",
+      "test/Extensions.t.sol:ExtensionTest:testTransferApprovalAndPostBurn()"
+    ]
+  },
+  "ERC1155CreatorImplementation:412:34 -= to +=": {
+    "sha256": "5f5c6bc1333f18510f5bf4439b63ebf53491a831a678f98600bbca9709a080f2",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testBatchMintTransferAndBurn()",
+      "test/Replay.t.sol:ReplayTest:testFuzzReplay(uint96,uint96)"
+    ]
+  },
+  "CreatorCore:235:25 > to >=": {
+    "sha256": "e6d5728da896bf65751dbef914c71d45a585f58059cc27438cbe2310ba82ecf1",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()"
+    ]
+  },
+  "CreatorCore:235:29 && to ||": {
+    "sha256": "8963b143781c055a4cc204197d7ef85d2cf09cab2ed527ee0d6cd5a25a456a86",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()"
+    ]
+  },
+  "CreatorCore:235:40 <= to <": {
+    "sha256": "669e7378441595024815ebc657fa57581c5c8c8f53ae9a998d707a38f2c8e7b2",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()"
+    ]
+  },
+  "CreatorCore:240:47 != to ==": {
+    "sha256": "40f73c06e1d8039e2f879e68f6b701e97b53f13296494bbd0d06e5d8b46ad65e",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Collection.t.sol:CollectionTest:testOneQuantityAndOneURIForTwoRecipients()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()",
+      "test/Extensions.t.sol:ExtensionTest:testRemovalAndBlacklist()"
+    ]
+  },
+  "CreatorCore:241:62 != to ==": {
+    "sha256": "9496c3c59a1218c8ec79199e53452f860e6c1a51ba3be6552f5273bd13588c7d",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testMetadataPriority()",
+      "test/Extensions.t.sol:ExtensionTest:testExtensionMetadata()"
+    ]
+  },
+  "CreatorCore:277:30 == to !=": {
+    "sha256": "dd5c3c55ec38c344a69fc8b76a7c12ba1689eecc4e70dfda55c6409cec5b1b0d",
+    "failures": [
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:280:27 != to ==": {
+    "sha256": "63406040f6167ec5879f2b192e7d7fd965cd43086825fa6e1d6194813f3943ed",
+    "failures": [
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:284:42 > to >=": {
+    "sha256": "65012a2b138c0d5959f3a41c679aa4369f02c9e62e987e41fe35b2bacf613a9f",
+    "failures": [
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()"
+    ]
+  },
+  "CreatorCore:289:30 == to !=": {
+    "sha256": "7f98a89feb87e1d654dd57608dc898ac3db8c09539d53c9fcda68734acc8ab1f",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:294:30 > to >=": {
+    "sha256": "48d143847fa9404e1edb71f3cca6d42db0a0be1a37432dd203101727f97fd301",
+    "failures": []
+  },
+  "CreatorCore:321:34 <= to <": {
+    "sha256": "9f5c1503fa600c7016c7bcaaec34ce412acb117e28383a3d736ec56ea713d646",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:323:30 == to !=": {
+    "sha256": "8e53c811584b85059dc040372bb1a794a372d73b618b944c38567e6e0694309a",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:326:43 /10000 to /10001": {
+    "sha256": "d385654f06222e29452516da72633162d9dc866977a236f62fc6d50ebd0b3122",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:357:34 == to !=": {
+    "sha256": "332ecdfe6704680d7656453181187fb0a9dc744ab32e94651889f258eab9f87d",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:360:30 += to -=": {
+    "sha256": "d642836f7cac6d59cae4e743f23d2d17e273a7989945a215d008e815ad4696e7",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testFuzzRoyaltyRounding(uint192,uint16)",
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()",
+      "test/Extensions.t.sol:ExtensionTest:testEmptyRoyaltyResponseUsesConfiguredRate()",
+      "test/Extensions.t.sol:ExtensionTest:testRoyaltyPrecedence()"
+    ]
+  },
+  "CreatorCore:363:34 < to <=": {
+    "sha256": "59695240e3949bfbd83c643b51200a4df40240de55d72d5acb19b371bc7eee81",
+    "failures": [
+      "test/Collection.t.sol:CollectionTest:testSplitRoyaltiesAndLimit()"
+    ]
+  }
+}
