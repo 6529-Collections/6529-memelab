@@ -70,8 +70,8 @@ class EditionTests(unittest.TestCase):
     def test_headlines(self):
         minted, burned, outstanding = map(sum, zip(*map(quantities, self.records), strict=True))
         for page in (self.history, (ROOT / "README.md").read_text(encoding="utf-8")):
-            self.assertIn(f"{minted:,} units across {len(self.records)} works", page)
-            self.assertIn(f"{burned:,} units", page)
+            self.assertIn(f"{minted:,} editions across {len(self.records)} works", page)
+            self.assertIn(f"{burned:,} editions", page)
             self.assertRegex(page, rf"{outstanding:,} (?:remained )?outstanding")
             self.assertIn(f"https://etherscan.io/block/{MANIFEST['block']}", page)
 

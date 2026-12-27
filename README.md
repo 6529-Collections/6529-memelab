@@ -2,18 +2,22 @@
 
 [6529 created MemeLab](https://6529.io/about/meme-lab) for artists who had
 already minted a card in [The Memes](https://6529.io/the-memes). MemeLab gave
-those artists room to experiment with the art itself, the size and price of
-each edition, and how it reached collectors.
+those artists room to experiment with the art itself, how many editions to mint,
+what to charge and how to reach collectors.
 
-On 31 December 2022, 6529er opened the collection with 39 copies of
+On 31 December 2022, 6529er opened the collection with 39 editions of
 [Spread the Memes](https://6529.io/meme-lab/1). Deconstruct went on to mint
-9,001 copies of [Hopium](https://6529.io/meme-lab/5). The final mint was
+9,001 editions of [Hopium](https://6529.io/meme-lab/5). The final mint was
 on 29 April 2025 for [The Outsiders Companion](https://6529.io/meme-lab/71)
 by Articulate.
 
-Minting is inactive. The collection issued **29,061 units across 71 works**.
+<!-- writing: allow hedge: “Should” states how to treat the contract without claiming that the bytecode disables minting. -->
+Meme Lab is not part of the 6529 chain core protocol. Minting is now complete
+and the NFT art contract should be considered final.
+
+The collection issued **29,061 editions across 71 works**.
 At the [25 December 2026 snapshot](https://etherscan.io/block/26710761),
-holders had burned 7,306 units and 21,755 remained outstanding.
+holders had burned 7,306 editions and 21,755 remained outstanding.
 
 [Browse all 71 works](docs/editions.md) or [download the mint record](docs/editions.csv).
 

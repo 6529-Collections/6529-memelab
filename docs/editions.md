@@ -1,15 +1,15 @@
 # MemeLab mint history
 
-MemeLab issued **29,061 units across 71 works**. Holders burned 7,306 units
+MemeLab issued **29,061 editions across 71 works**. Holders burned 7,306 editions
 across ten works, leaving 21,755 outstanding at [Ethereum block 26,710,761](https://etherscan.io/block/26710761)
 on 25 December 2026. Each row below corresponds to one ERC-1155 token ID.
 
 The first issue was *Spread the Memes* by 6529er on 31 December 2022.
-Articulate's *The Outsiders Companion* was the last new work. Its first units
+Articulate's *The Outsiders Companion* was the last new work. Its first editions
 were minted on 22 April 2025 and the [last two](https://etherscan.io/tx/0x69e80125fc9d300f56e35909a7ae7f61c581efea8f79aa12cbdc4ba886542061)
 on 29 April 2025.
 
-| Year of first mint | Works | Units minted |
+| Year of first mint | Works | Editions minted |
 | --- | ---: | ---: |
 | [2022](#2022) | 1 | 39 |
 | [2023](#2023) | 45 | 26,928 |
@@ -120,10 +120,10 @@ work entered the collection. It does not identify the reason for every
 subsequent burn.
 
 <!-- writing: allow banned: The Journey is the title of work 33. -->
-Four works had exactly one unit minted. They were *Fight for the Freedom to
+Four works had exactly one edition minted. They were *Fight for the Freedom to
 Transact*, *KRAKAMOTO*, *The 11th Hour* and *The Journey*.
 
-*Hopium* had the largest edition, with 9,001 units minted and 4,626 outstanding.
+*Hopium* had the most editions minted (9,001). At the snapshot, 4,626 remained outstanding.
 
 ## Sources and reconciliation
 
@@ -135,14 +135,14 @@ Transact*, *KRAKAMOTO*, *The 11th Hour* and *The Journey*.
    proxy. Sum transfers from the zero address as mints and to the zero address
    as burns. Expand batch entries by ID. Count each log once, using the
    transaction hash and log index. Ignore zero amounts for first and last
-   mint dates. An extension can allocate an ID before issuing units.
+   mint dates. An extension can allocate an ID before issuing editions.
 3. The Routescan log index omitted two mint events. The Ethereum receipts for
-   [two units of Crypto Cockroach](https://etherscan.io/tx/0x910d79a420371186d8bed4a2fcba7f32e228e2303153c936438f869bb87037cf#eventlog)
+   [two editions of Crypto Cockroach](https://etherscan.io/tx/0x910d79a420371186d8bed4a2fcba7f32e228e2303153c936438f869bb87037cf#eventlog)
    and [one unit of Meme Market](https://etherscan.io/tx/0x7ad6efa87fdeec79c9899f3adfef1a0ee7dfd3d5f019022e7b0d8a681697af7a#eventlog)
    supply those entries. Minted minus burned agrees with the proxy's
    `totalSupply(id)` at the snapshot for every ID.
 4. Titles and artist credits follow the [6529 catalog](https://6529.io/meme-lab).
    All 71 catalog URIs matched the proxy's `uri(id)` at the snapshot.
    The [catalog entry for Seizeum](https://api.6529.io/api/meme-labs?id=22)
-   listed 1,335 units. The table uses the event count of 1,336 minted.
-   Subtracting 860 burns leaves the 476 units returned by the contract.
+   listed 1,335 editions. The table uses the event count of 1,336 minted.
+   Subtracting 860 burns leaves the 476 editions returned by the contract.
