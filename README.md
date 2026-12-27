@@ -1,23 +1,32 @@
 # MemeLab on Ethereum
 
-MemeLab is an ERC-1155 collection on Ethereum at
-[`0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb`](https://etherscan.io/address/0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb#code).
+[6529 created MemeLab](https://6529.io/about/meme-lab) for artists who had
+already minted a card in [The Memes](https://6529.io/the-memes). MemeLab gave
+those artists room to experiment with the art itself, the size and price of
+each edition, and how it reached collectors.
 
-Minting is inactive. From 31 December 2022 to 29 April 2025, the collection
-issued **29,061 units across 71 works**. At the [25 December 2026 snapshot](https://etherscan.io/block/26710761),
-7,306 units had been burned and 21,755 remained outstanding.
+On 31 December 2022, 6529er opened the collection with 39 copies of
+[Spread the Memes](https://6529.io/meme-lab/1). Deconstruct went on to mint
+9,001 copies of [Hopium](https://6529.io/meme-lab/5). The final mint was
+on 29 April 2025 for [The Outsiders Companion](https://6529.io/meme-lab/71)
+by Articulate.
 
-[Browse the 71 works](docs/editions.md) or [download the mint record](docs/editions.csv).
-The collection began with [Spread the Memes](https://6529.io/meme-lab/1) by 6529er.
-Its last work was [The Outsiders Companion](https://6529.io/meme-lab/71) by Articulate.
+Minting is inactive. The collection issued **29,061 units across 71 works**.
+At the [25 December 2026 snapshot](https://etherscan.io/block/26710761),
+holders had burned 7,306 units and 21,755 remained outstanding.
+
+[Browse all 71 works](docs/editions.md) or [download the mint record](docs/editions.csv).
 
 ## Contract archive
 
+MemeLab is an ERC-1155 collection on Ethereum at
+[`0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb`](https://etherscan.io/address/0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb#code).
+
 The [MemeLab constructor](mainnet/proxy/sources/contracts/MemeLab.sol) sets
 the name and symbol. The [Manifold core](mainnet/core/sources/contracts/ERC1155CreatorImplementation.sol)
-handles editions, transfers and permissions through the proxy. At
-block 26,710,761 the collection had
-four paid claim extensions and three burn redemption extensions.
+handles editions, transfers and permissions through the proxy. At block
+26,710,761 the collection had four paid claim extensions and three
+burn redemption extensions.
 
 | To do this | Start here |
 | --- | --- |
@@ -54,4 +63,12 @@ bytes match and the IPFS metadata digest differs. The archive records both
 the match class and the full Ethereum bytecode for each contract.
 
 Follow the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md)
-when proposing changes. Archived sources retain their [original licenses](NOTICE).
+when proposing changes.
+
+## Licenses and credits
+
+The [Apache License 2.0](LICENSE) covers the tooling and test harness.
+The [source notices](NOTICE) identify the MIT and CC0 files in the archive.
+The [edition record](docs/editions.md) credits the artists. See
+[6529’s description of MemeLab](https://6529.io/about/meme-lab) for the
+collection’s CC0 dedication. The software licenses cover code only.
