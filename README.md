@@ -32,9 +32,9 @@ handles editions, transfers and permissions through the proxy. At block
 26,710,761 the collection had four paid claim extensions and three
 burn redemption extensions.
 
-The [archived code](docs/spec/README.md#collection-and-authority) gives
-the owner and admins permission to mint. The decision to end minting left
-that code in place.
+The decision to end minting left the [contract permissions](docs/spec/README.md#collection-and-authority)
+in place. The archived code lets the owner and admins mint directly.
+Registered extensions use [separate mint functions](docs/spec/README.md#extensions).
 
 | To do this | Start here |
 | --- | --- |
