@@ -3,7 +3,9 @@ MemeLab contracts
 Archived Solidity sources
 
 The SPDX identifier in each file under mainnet/ specifies its license.
-LICENSES/MIT.txt contains the MIT terms for 218 source files.
+LICENSES/MIT.txt contains the permission notice and disclaimer for the
+104 Manifold files and 114 OpenZeppelin files marked MIT. The copyright
+lines in that file apply only to OpenZeppelin.
 
 Manifold (manifold.xyz) wrote the MemeLab constructor and supplied the
 creator contracts, extensions, membership interfaces and libraries.
@@ -21,8 +23,8 @@ https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.7.2/LICENSE
 https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.0/LICENSE
 https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable/blob/v4.9.0/LICENSE
 
-The five copies of IDelegationRegistry.sol and IDelegationRegistryV2.sol
-under delegation-registry/ carry CC0-1.0. The V2 interface credits
+The four copies of IDelegationRegistry.sol and the single copy of
+IDelegationRegistryV2.sol carry CC0-1.0. The V2 interface credits
 foobar (0xfoobar). See LICENSES/CC0-1.0.txt for the dedication.
 https://github.com/spdx/license-list-data/blob/v3.26.0/text/CC0-1.0.txt
 
