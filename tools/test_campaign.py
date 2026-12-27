@@ -27,6 +27,10 @@ class CampaignTest(unittest.TestCase):
         rows[key]["failures"] = []
         with self.assertRaisesRegex(ValueError, "Lost detection"):
             campaign.compare(rows, baseline)
+        rows[key] = {"duplicate": "original"}
+        with self.assertRaisesRegex(ValueError, "Executable changed or repeated") as error:
+            campaign.compare(rows, baseline)
+        self.assertIn(key, str(error.exception))
         del rows[key]
         with self.assertRaisesRegex(ValueError, "inventory"):
             campaign.compare(rows, baseline)

@@ -79,4 +79,5 @@ Gross issuance and burns come from the
 No test sends a transaction to Ethereum. The default tests and [CI](../../.github/workflows/ci.yml)
 run without an Ethereum endpoint. To run the extended checks on GitHub, open Actions,
 select [Extended verification](../../.github/workflows/extended.yml) and choose
-**Run workflow**. The deep and fork jobs run only on request.
+**Run workflow**. All three jobs run only on request. The evidence job runs
+the [mutation campaign, symbolic checks and second EVM](validation.md).

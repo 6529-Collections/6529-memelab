@@ -102,9 +102,12 @@ def compare(rows, baseline):
     hashes = set()
     for key, row in rows.items():
         old = baseline[key]
-        if "duplicate" in old:
-            check(row == old, key)
+        if "duplicate" in old or "duplicate" in row:
+            check(row == old, f"Executable changed or repeated: {key}")
             continue
+        for item in (row, old):
+            check(set(item) == {"sha256", "failures"} and isinstance(item["sha256"], str),
+                  f"Invalid measurement: {key}")
         check(row["sha256"] == old["sha256"] and re.fullmatch("[0-9a-f]{64}", row["sha256"])
               and row["sha256"] not in hashes, f"Executable changed or repeated: {key}")
         hashes.add(row["sha256"])
