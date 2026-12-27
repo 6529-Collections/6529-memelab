@@ -1,7 +1,35 @@
 MemeLab contracts
 
-The archived sources retain their own SPDX notices (MIT or CC0-1.0).
-The archive records code from Manifold, OpenZeppelin and their dependencies.
+Archived Solidity sources
+
+The SPDX identifier in each file under mainnet/ specifies its license.
+LICENSES/MIT.txt contains the permission notice and disclaimer for the
+104 Manifold files and 114 OpenZeppelin files marked MIT. The copyright
+lines in that file apply only to OpenZeppelin.
+
+Manifold (manifold.xyz) wrote the MemeLab constructor and supplied the
+creator contracts, extensions, membership interfaces and libraries.
+The archive preserves the original author and MIT notices.
+https://github.com/manifoldxyz/creator-core-solidity
+https://github.com/manifoldxyz/creator-core-extensions-solidity
+https://github.com/manifoldxyz/libraries-solidity
+
+The @openzeppelin paths include OpenZeppelin Contracts and Contracts
+Upgradeable. LICENSES/MIT.txt retains the copyright notices from the
+following releases. Version comments record when a file last changed.
+They do not identify the installed version of the entire package.
+https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.4.1/LICENSE
+https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.7.2/LICENSE
+https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.0/LICENSE
+https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable/blob/v4.9.0/LICENSE
+
+The four copies of IDelegationRegistry.sol and the single copy of
+IDelegationRegistryV2.sol carry CC0-1.0. The V2 interface credits
+foobar (0xfoobar). See LICENSES/CC0-1.0.txt for the dedication.
+https://github.com/spdx/license-list-data/blob/v3.26.0/text/CC0-1.0.txt
+
+Tooling and tests
+
 The forge-std submodule retains its upstream licenses.
 
 The Markdown link checker and its tests come from 6529 Stream,
@@ -9,3 +37,10 @@ Copyright 2024-2026 6529 Collections, under the Apache License 2.0.
 https://github.com/6529-Collections/6529-stream/tree/c2824b4c6f1ee8736342edd5e516ad513d572494/tools
 
 The Apache License 2.0 in LICENSE covers the repository tooling and test harness.
+
+Artwork
+
+The software licenses do not grant rights in the artworks. The edition
+record in docs/editions.md credits each artist and links to each work.
+6529 describes the collection and its CC0 dedication at
+https://6529.io/about/meme-lab

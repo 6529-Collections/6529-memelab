@@ -1,6 +1,6 @@
 # MemeLab validation on 27 December 2026
 
-These results use [the archive at d511cf7](https://github.com/6529-Collections/6529-memelab-contracts/tree/d511cf72816d50699b9c0cc0c2b18e3aa4af57eb/mainnet).
+These results use [the archive at d511cf7](https://github.com/6529-Collections/6529-memelab/tree/d511cf72816d50699b9c0cc0c2b18e3aa4af57eb/mainnet).
 The [deployment record](../../mainnet/README.md) fixes the Ethereum state at
 block 26,710,761. The behavior tests start with empty balances and fresh roles.
 Only the fork tests read historical state.
