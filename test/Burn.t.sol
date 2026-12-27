@@ -51,10 +51,19 @@ contract BurnTest is Fixture {
     IBurn internal redemption;
     uint256 internal price;
 
+    function version() internal pure virtual returns (string memory) {
+        return "burn-fc29";
+    }
+
+    function legacy() internal pure returns (bool) {
+        return keccak256(bytes(version())) != keccak256("burn-fc29");
+    }
+
     function setUp() public override {
         super.setUp();
         vm.etch(0x70b4070953cDf0cf33D69322495df78A83B734E9, codeAt("library-70b4/runtime"));
-        redemption = IBurn(deploy("burn-fc29"));
+        vm.etch(0xF56dfC2F506f3fBE85d33FD70653d7bAC0907d56, codeAt("library-f56d/runtime"));
+        redemption = IBurn(deploy(version()));
         lab.registerExtension(address(redemption), "");
         lab.approveAdmin(CAROL);
         mint(10);
@@ -96,12 +105,14 @@ contract BurnTest is Fixture {
         assertEq(BOB.balance, 0.02 ether);
         assertEq(ALICE.balance, 1 ether - 2 * price);
         assertEq(address(redemption).balance, 2 * redemption.BURN_FEE());
-        vm.expectRevert(bytes4(keccak256("InvalidRedeemAmount()")));
+        if (legacy()) vm.expectRevert("No tokens available");
+        else vm.expectRevert(bytes4(keccak256("InvalidRedeemAmount()")));
         redeem(1, price);
     }
 
     function testRedemptionRequiresPaymentAndApproval() public {
-        vm.expectRevert(bytes4(keccak256("InvalidPaymentAmount()")));
+        if (legacy()) vm.expectRevert("Invalid amount");
+        else vm.expectRevert(bytes4(keccak256("InvalidPaymentAmount()")));
         redeem(1, price - 1);
         vm.prank(ALICE);
         lab.setApprovalForAll(address(redemption), false);
@@ -110,5 +121,17 @@ contract BurnTest is Fixture {
         assertEq(BOB.balance, 0);
         assertEq(lab.totalSupply(1), 10);
         assertEq(lab.totalSupply(2), 0);
+    }
+}
+
+contract BurnFa1bTest is BurnTest {
+    function version() internal pure override returns (string memory) {
+        return "burn-fa1b";
+    }
+}
+
+contract BurnDe65Test is BurnTest {
+    function version() internal pure override returns (string memory) {
+        return "burn-de65";
     }
 }

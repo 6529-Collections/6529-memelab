@@ -29,7 +29,7 @@ def run(folder, pattern):
     return result.returncode, tests
 
 
-def campaign(folder, solc):
+def prepare(folder):
     for name in ("test", "src", "lib/forge-std/src"):
         shutil.copytree(ROOT / name, folder / name)
     shutil.copy(ROOT / "foundry.toml", folder)
@@ -37,6 +37,10 @@ def campaign(folder, solc):
         dest = folder / path.relative_to(ROOT)
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copy(path, dest)
+
+
+def campaign(folder, solc):
+    prepare(folder)
     status, tests = run(folder, "^(" + "|".join(CASES) + r")\(")
     check(status == 0 and tests == dict.fromkeys(CASES, "Success"), "Baseline failed")
     for test, change in CASES.items():

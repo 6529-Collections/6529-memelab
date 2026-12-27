@@ -41,5 +41,7 @@ jobs:
           forge fmt --check src test fork
           forge test
           python tools/coverage.py
+          python tools/campaign.py --inventory
+          forge fmt --check tools/LedgerSymbolic.sol
       - name: Check the mutation suite
         run: python tools/mutation.py --solc "$RUNNER_TEMP/solc"

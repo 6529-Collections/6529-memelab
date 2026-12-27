@@ -27,24 +27,63 @@ def interface(name, archives, subset=False):
     return artifact["methodIdentifiers"]
 
 
+def canonical(parameter):
+    if parameter["type"].startswith("tuple"):
+        inner = ",".join(map(canonical, parameter["components"]))
+        return f"({inner})" + parameter["type"][5:]
+    return parameter["type"]
+
+
+def selector(version, method):
+    abi = json.loads((ROOT / "abi" / (version + ".json")).read_bytes())
+    item, = [a for a in abi if a.get("name") == method and a["inputs"][0]["type"] == "address"]
+    sig = method + "(" + ",".join(map(canonical, item["inputs"])) + ")"
+    return subprocess.check_output(["cast", "sig", sig], text=True).strip()[2:]
+
+
+def required_calls(versions):
+    calls = set()
+    for version in versions:
+        init, action = (("initializeClaim", "mint") if version.startswith("claim-")
+                        else ("initializeBurnRedeem", "burnRedeem"))
+        calls.add((version, selector(version, init), True))
+        for success in (True, False):
+            calls.add((version, selector(version, action), success))
+    return calls
+
+
 def hits(suites):
     init = "0x" + read_code("proxy", "creation").hex()
     core = CONTRACTS["core"]["address"].lower()
+    deployments = {"0x" + read_code(name, "creation").hex(): name for name in CONTRACTS
+                   if name.startswith(("claim-", "burn-"))}
+    check(len(deployments) == 7, "Expected seven archived extensions")
+    calls = set()
     found = set()
     for suite in suites.values():
         for result in suite["test_results"].values():
             check(result["status"] == "Success", "Test failed")
             proxies = set()
+            versions = {}
             for _, arena in result["traces"]:
                 for node in arena["arena"]:
                     trace = node["trace"]
+                    target = trace["address"].lower()
+                    if trace["kind"] == "CREATE" and trace["success"] and trace["data"] in deployments:
+                        version = deployments[trace["data"]]
+                        check(trace["output"] == "0x" + read_code(version, "runtime").hex(), version)
+                        versions[target] = version
+                    if target in versions and trace["kind"] == "CALL":
+                        calls.add((versions[target], trace["data"][2:10], trace["success"]))
                     if not trace["success"]:
                         continue
-                    target = trace["address"].lower()
                     if trace["kind"] == "CREATE" and trace["data"] == init:
                         proxies.add(target)
                     if target in proxies or (target == core and trace["kind"] == "DELEGATECALL"):
                         found.add(trace["data"][2:10])
+    required = required_calls(deployments.values())
+    check(required <= calls, f"Missing extension calls: {sorted(required - calls)}")
+    print(f"{len(required)} required call outcomes reached across {len(deployments)} extensions")
     return found
 
 

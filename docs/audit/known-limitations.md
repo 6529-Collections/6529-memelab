@@ -9,14 +9,13 @@ change. Read state again for decisions about a different block.
 - **Storage.** The archive contains code and a layout. The local tests start
   with fresh storage. They do not reconstruct historical balances, sales or
   admin actions.
-- **Extensions.** The behavior tests exercise a paid claim and one burn
-  redemption version. Other registered versions receive compile and bytecode
-  checks. Their individual payment paths, membership systems, delegated mints,
-  signed claims, external tokens and third-party registries need separate tests.
-- **Coverage.** Selector reach counts successful calls. It does not measure
-  every branch or state combination. The mutation sample covers five edits.
-  The accounting models use bounded inputs. This repository makes no claim of
-  a formal proof or independent audit.
+- **Extensions.** Native payments run against the four claim and three burn
+  deployments. Membership, delegated or signed claims, external currencies
+  and third-party registry behavior need separate tests.
+- **Coverage.** The trace checks count selectors and selected call outcomes.
+  They cannot measure every branch. The [validation record](../testing/validation.md)
+  gives the scope of the mutation, ledger and symbolic checks. None establishes
+  all possible interactions or constitutes an independent audit.
 - **Metadata.** A URI read returns a string. Availability, integrity and
   licensing of content behind that URI are separate questions.
 

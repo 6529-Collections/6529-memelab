@@ -71,6 +71,8 @@ contract CollectionTest is Fixture {
         vm.prank(ALICE);
         lab.burn(ALICE, one(id), one(7));
         assertEq(lab.totalSupply(id), 0);
+        vm.expectEmit(address(lab));
+        emit TransferSingle(address(this), address(0), BOB, id, 3);
         lab.mintBaseExisting(wallets(BOB), one(id), one(3));
         assertEq(lab.balanceOf(BOB, id), 3);
         assertEq(lab.totalSupply(id), 3);
@@ -97,6 +99,15 @@ contract CollectionTest is Fixture {
         lab.burn(BOB, ids, pair(2, 4));
         assertEq(lab.totalSupply(1), 4);
         assertEq(lab.totalSupply(2), 6);
+    }
+
+    function testOneQuantityAndOneURIForTwoRecipients() public {
+        string[] memory uris = new string[](1);
+        uris[0] = "ipfs://shared";
+        assertEq(lab.mintBaseNew(recipients(), one(3), uris), one(1));
+        assertEq(lab.uri(1), uris[0]);
+        assertEq(lab.balanceOfBatch(recipients(), pair(1, 1)), pair(3, 3));
+        assertEq(lab.totalSupply(1), 6);
     }
 
     function testBadMintShapesAndIds() public {
@@ -160,6 +171,8 @@ contract CollectionTest is Fixture {
         assertEq(lab.uri(1), "base/1");
         vm.expectRevert("Invalid token");
         lab.uri(2);
+        vm.expectRevert("Invalid token");
+        lab.uri(0);
         vm.expectRevert("No extension for token");
         lab.tokenExtension(1);
     }

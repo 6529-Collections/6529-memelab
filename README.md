@@ -28,6 +28,7 @@ four paid claim extensions and three burn redemption extensions.
 | Check a rule against a test | [Behavior specification](docs/spec/README.md) |
 | Recompile the deployed contracts | [Source archive](mainnet/README.md) |
 | Run the deep tests or check coverage | [Testing guide](docs/testing/README.md) |
+| Check the measured results and their limits | [Validation record](docs/testing/validation.md) |
 | Review assumptions and gaps | [Invariants](docs/audit/invariants.md) and [limitations](docs/audit/known-limitations.md) |
 
 ## Run the tests
