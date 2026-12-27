@@ -1,6 +1,6 @@
-# MemeLab mint history
+# Meme Lab mint history
 
-MemeLab issued **29,061 editions across 71 works**. Holders burned 7,306 editions
+Meme Lab issued **29,061 editions across 71 works**. Holders burned 7,306 editions
 across ten works, leaving 21,755 outstanding at [Ethereum block 26,710,761](https://etherscan.io/block/26710761)
 on 25 December 2026. Each row below corresponds to one ERC-1155 token ID.
 
@@ -138,7 +138,7 @@ Transact*, *KRAKAMOTO*, *The 11th Hour* and *The Journey*.
    mint dates. An extension can allocate an ID before issuing editions.
 3. The Routescan log index omitted two mint events. The Ethereum receipts for
    [two editions of Crypto Cockroach](https://etherscan.io/tx/0x910d79a420371186d8bed4a2fcba7f32e228e2303153c936438f869bb87037cf#eventlog)
-   and [one unit of Meme Market](https://etherscan.io/tx/0x7ad6efa87fdeec79c9899f3adfef1a0ee7dfd3d5f019022e7b0d8a681697af7a#eventlog)
+   and [one edition of Meme Market](https://etherscan.io/tx/0x7ad6efa87fdeec79c9899f3adfef1a0ee7dfd3d5f019022e7b0d8a681697af7a#eventlog)
    supply those entries. Minted minus burned agrees with the proxy's
    `totalSupply(id)` at the snapshot for every ID.
 4. Titles and artist credits follow the [6529 catalog](https://6529.io/meme-lab).

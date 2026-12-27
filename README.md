@@ -1,7 +1,7 @@
-# MemeLab on Ethereum
+# Meme Lab on Ethereum
 
-[6529 created MemeLab](https://6529.io/about/meme-lab) for artists who had
-already minted a card in [The Memes](https://6529.io/the-memes). MemeLab gave
+[6529 created Meme Lab](https://6529.io/about/meme-lab) for artists who had
+already minted a card in [The Memes](https://6529.io/the-memes). Meme Lab gave
 those artists room to experiment with the art itself, how many editions to mint,
 what to charge and how to reach collectors.
 
@@ -23,14 +23,18 @@ holders had burned 7,306 editions and 21,755 remained outstanding.
 
 ## Contract archive
 
-MemeLab is an ERC-1155 collection on Ethereum at
+Meme Lab is an ERC-1155 collection on Ethereum at
 [`0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb`](https://etherscan.io/address/0x4dB52a61Dc491E15A2F78F5aC001c14fFe3568Cb#code).
 
-The [MemeLab constructor](mainnet/proxy/sources/contracts/MemeLab.sol) sets
-the name and symbol. The [Manifold core](mainnet/core/sources/contracts/ERC1155CreatorImplementation.sol)
+The [constructor](mainnet/proxy/sources/contracts/MemeLab.sol) sets
+the name `Meme Lab` and symbol `MemeLab`. The [Manifold core](mainnet/core/sources/contracts/ERC1155CreatorImplementation.sol)
 handles editions, transfers and permissions through the proxy. At block
 26,710,761 the collection had four paid claim extensions and three
 burn redemption extensions.
+
+The [archived code](docs/spec/README.md#collection-and-authority) gives
+the owner and admins permission to mint. The decision to end minting left
+that code in place.
 
 | To do this | Start here |
 | --- | --- |
@@ -74,5 +78,5 @@ when proposing changes.
 The [Apache License 2.0](LICENSE) covers the tooling and test harness.
 The [source notices](NOTICE) identify the MIT and CC0 files in the archive.
 The [edition record](docs/editions.md) credits the artists. See
-[6529’s description of MemeLab](https://6529.io/about/meme-lab) for the
+[6529’s description of Meme Lab](https://6529.io/about/meme-lab) for the
 collection’s CC0 dedication. The software licenses cover code only.
